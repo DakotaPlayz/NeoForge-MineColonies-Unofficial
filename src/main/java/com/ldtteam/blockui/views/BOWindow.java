@@ -8,7 +8,6 @@ import com.ldtteam.blockui.Parsers;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.function.ToDoubleBiFunction;
 
@@ -227,7 +226,7 @@ public class BOWindow extends View
      */
     public boolean onUnhandledKeyTyped(final int ch, final int key)
     {
-        if (key == GLFW.GLFW_KEY_ESCAPE)
+        if (key == org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_ESCAPE)
         {
             if (getFocus() != null)
             {
