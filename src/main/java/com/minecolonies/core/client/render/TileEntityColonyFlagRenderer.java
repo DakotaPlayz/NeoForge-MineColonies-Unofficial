@@ -175,8 +175,7 @@ public class TileEntityColonyFlagRenderer implements BlockEntityRenderer<TileEnt
           -1,
           net.minecraft.client.renderer.Sheets.BANNER_BASE,
           this.sprites,
-          0,
-          state.breakProgress);
+          0);
         // waving flag cloth (the phase drives the flag animation at draw time)
         submitNodeCollector.submitModel(
           flagModel,
@@ -187,8 +186,7 @@ public class TileEntityColonyFlagRenderer implements BlockEntityRenderer<TileEnt
           -1,
           net.minecraft.client.renderer.Sheets.BANNER_BASE,
           this.sprites,
-          0,
-          state.breakProgress);
+          0);
         // the colony patterns on a white base
         BannerRenderer.submitPatterns(
           this.sprites,
@@ -200,8 +198,7 @@ public class TileEntityColonyFlagRenderer implements BlockEntityRenderer<TileEnt
           state.phase,
           true,
           DyeColor.WHITE,
-          state.patterns,
-          state.breakProgress);
+          state.patterns);
 
         transform.popPose();
     }
