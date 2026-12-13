@@ -905,6 +905,60 @@ final class PortAssetConverter
         }
     }
 
+    /** Restore the missing farmland parent using port-authored cuboid geometry. */
+    static synchronized void repairCachedFarmlandModels(final Path storeDir) throws IOException
+    {
+        final Path models = storeDir.resolve("assets/minecolonies/models");
+        if (!Files.isDirectory(models)) return;
+        final Path template = models.resolve("block/port_farmland_template.json");
+        final JsonObject parent = new JsonObject();
+        parent.addProperty("parent", "minecraft:block/block");
+        final JsonObject textures = new JsonObject();
+        textures.addProperty("particle", "#dirt");
+        parent.add("textures", textures);
+        final JsonObject element = new JsonObject();
+        element.add("from", JsonParser.parseString("[0,0,0]"));
+        element.add("to", JsonParser.parseString("[16,15,16]"));
+        final JsonObject faces = new JsonObject();
+        for (final String direction : List.of("up", "down", "north", "south", "west", "east"))
+        {
+            final JsonObject face = new JsonObject();
+            face.addProperty("texture", direction.equals("up") ? "#top" : "#dirt");
+            if (!direction.equals("up")) face.addProperty("cullface", direction);
+            faces.add(direction, face);
+        }
+        element.add("faces", faces);
+        final JsonArray elements = new JsonArray();
+        elements.add(element);
+        parent.add("elements", elements);
+        if (!Files.exists(template))
+        {
+            Files.createDirectories(template.getParent());
+            Files.writeString(template, GSON.toJson(parent), StandardCharsets.UTF_8);
+        }
+        int repaired = 0;
+        try (final var stream = Files.walk(models))
+        {
+            for (final Path file : stream.filter(Files::isRegularFile).filter(PortAssetConverter::isJsonFile).toList())
+            {
+                final String raw = Files.readString(file, StandardCharsets.UTF_8);
+                if (!raw.contains("block/template_farmland")) continue;
+                final JsonElement parsed = JsonParser.parseString(raw);
+                if (!parsed.isJsonObject()) continue;
+                final JsonObject model = parsed.getAsJsonObject();
+                final JsonElement old = model.get("parent");
+                if (old != null && old.isJsonPrimitive()
+                    && List.of("minecraft:block/template_farmland", "block/template_farmland").contains(old.getAsString()))
+                {
+                    model.addProperty("parent", "minecolonies:block/port_farmland_template");
+                    Files.writeString(file, GSON.toJson(model), StandardCharsets.UTF_8);
+                    repaired++;
+                }
+            }
+        }
+        MineColonies.LOGGER.info("port-assets: farmland model compatibility check ({} repaired)", repaired);
+    }
+
     /** Migrate registry JSON, not schematic NBT or arbitrary model fields. */
     private static boolean migrate263RegistryData(final JsonElement element, final String rel)
     {
