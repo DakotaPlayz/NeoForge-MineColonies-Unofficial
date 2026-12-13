@@ -263,7 +263,7 @@ public class BlueprintUtil
 
         if (anchorPos.isPresent())
         {
-            BlockPos relativeAnchorPos = new BlockPos(anchorPos.get().subtract(pos));
+            BlockPos relativeAnchorPos = anchorPos.get().subtract(pos).immutable();
 
             schem.setCachePrimaryOffset(relativeAnchorPos);
         }
