@@ -39,10 +39,6 @@ import net.minecraft.util.RandomSource;
  */
 public class BlockColonyFlagWallBanner extends AbstractColonyFlagBanner<BlockColonyFlagWallBanner>
 {
-    public static final MapCodec<BlockColonyFlagWallBanner> CODEC = RecordCodecBuilder.mapCodec(builder -> builder
-        .group(DyeColor.CODEC.fieldOf("color").forGetter(BlockColonyFlagWallBanner::getColor),
-            propertiesCodec())
-        .apply(builder, BlockColonyFlagWallBanner::new));
     public static final EnumProperty<Direction>          HORIZONTAL_FACING = HorizontalDirectionalBlock.FACING;
     private static final Map<Direction, VoxelShape> BANNER_SHAPES     = Maps.newEnumMap(ImmutableMap.of(
             Direction.NORTH, Block.box(0.0D, 0.0D, 14.0D, 16.0D, 12.5D, 16.0D),
@@ -70,11 +66,6 @@ public class BlockColonyFlagWallBanner extends AbstractColonyFlagBanner<BlockCol
         this.registerDefaultState(this.stateDefinition.any().setValue(HORIZONTAL_FACING, Direction.NORTH));
     }
 
-    @Override
-    protected MapCodec<BlockColonyFlagWallBanner> codec()
-    {
-        return CODEC;
-    }
 
     // PORT26: BlockBehaviour#getDescriptionId is final — the 1.21.1 override delegating to the
     // shared colony banner item's name was replaced by Properties#overrideDescription above.
