@@ -97,4 +97,9 @@ public class ChunkOffsetBufferBuilderWrapper implements VertexConsumer
     {
         delegate.addVertex(offsetX + x, offsetY + y, offsetZ + z, p_350371_, p_350977_, p_350674_, p_350816_, p_350690_, p_350640_, p_350490_, p_350810_);
     }
+    @Override
+    public VertexConsumer setUv3(final float u, final float v)
+    {
+        delegate.setUv3(u, v); return this;
+    }
 }
