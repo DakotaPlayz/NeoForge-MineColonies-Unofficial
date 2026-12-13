@@ -123,13 +123,6 @@ public class MultiPistonBlock extends BaseEntityBlock
         return createTickerHelper(type, ModTileEntities.multipiston.get(), (l, pos, s, te) -> te.tick());
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec()
-    {
-        // PORT26: kept null exactly like the 1.21.1 source — the block never serializes
-        // through its codec (no datapack features reference it). Upstream parity.
-        return null;
-    }
 
     @NotNull
     @Override
