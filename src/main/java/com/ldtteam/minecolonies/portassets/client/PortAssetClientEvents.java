@@ -77,6 +77,24 @@ public class PortAssetClientEvents
 
         MineColonies.LOGGER.info("port-assets: {} namespace(s) missing ({}); offering first-run provisioning",
             missing.size(), missing.stream().map(AssetNamespace::modId).toList());
-        minecraft.gui.setScreen(new PortAssetNoticeScreen(missing));
+        final PortAssetNoticeScreen notice = new PortAssetNoticeScreen(missing);
+        minecraft.gui.setScreen(notice);
+        if (settings.isAuto())
+        {
+            // Auto mode is an explicit choice to retrieve missing upstream assets.
+            // Do not depend on a mouse click in the ported first-run GUI.
+            minecraft.execute(() -> {
+                if (minecraft.gui.screen() == notice)
+                {
+                    MineColonies.LOGGER.info("port-assets: auto mode — starting first-run download");
+                    notice.startDownload();
+                }
+                else
+                {
+                    // A vanilla screen transition superseded us; retry when the title returns.
+                    shownThisSession = false;
+                }
+            });
+        }
     }
 }
