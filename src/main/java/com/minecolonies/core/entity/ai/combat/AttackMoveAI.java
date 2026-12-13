@@ -183,7 +183,7 @@ public class AttackMoveAI<T extends Mob & IThreatTableEntity> extends TargetAI<T
     protected void doAttack(final LivingEntity target)
     {
         target.hurt(PortDamageSources.source(target.level(), DamageSourceKeys.DEFAULT, user), 5);
-        user.swing(InteractionHand.MAIN_HAND);
+        user.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT);
     }
 
     /**
