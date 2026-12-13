@@ -402,7 +402,23 @@ public class EntityAIWorkFarmer extends AbstractEntityAICrafting<JobFarmer, Buil
           InteractionHand.MAIN_HAND,
           getInventory().getStackInSlot(InventoryUtils.getFirstSlotOfItemHandlerContainingEquipment(getInventory(), ModEquipmentTypes.hoe.get(), TOOL_LEVEL_WOOD_OR_GOLD, building.getMaxEquipmentLevel())),
           blockHitResult);
-        final BlockState toolModifiedState = blockState.getToolModifiedState(useOnContext, ItemAbilities.HOE_TILL, true);
+        // Read-only preview of the hoe's data-driven block transformations.
+        // Never call transformBlock here: this method is a position search.
+        final var transformer = useOnContext.getItemInHand().get(net.minecraft.core.component.DataComponents.BLOCK_TRANSFORMER);
+        BlockState toolModifiedState = null;
+        if (transformer != null)
+        {
+            for (final var transform : transformer.value().transforms())
+            {
+                if (transform.disallowedFaces().contains(useOnContext.getClickedFace())) continue;
+                final BlockState candidate = transform.blockStateProvider().value().getOptionalState(world, world.getRandom(), position);
+                if (candidate != null)
+                {
+                    toolModifiedState = candidate;
+                    break;
+                }
+            }
+        }
         if (toolModifiedState == null || !toolModifiedState.is(Blocks.FARMLAND))
         {
             return null;
