@@ -485,24 +485,25 @@ public class TileEntityColonyBuilding extends AbstractTileEntityColonyBuilding i
                             final BlockEntity blockEntity = colony.getWorld().getBlockEntity(buildingSignPos);
                             if (blockEntity instanceof SignBlockEntity signBlockEntity)
                             {
-                                SignText signText = new SignText();
+                                final java.util.List<Component> signLines = new java.util.ArrayList<>(java.util.Collections.nCopies(4, Component.empty()));
                                 final String nameText = Component.translatable(buildingView.getBuildingDisplayName()).getString();
 
                                 final List<FormattedText> lines = Minecraft.getInstance().font.getSplitter().splitLines(nameText, 60, Style.EMPTY);
                                 int i;
                                 for (i = 0; i < Math.min(lines.size(), 3); i++)
                                 {
-                                    signText = signText.setMessage(i,  Component.literal(lines.get(i).getString()));
+                                    signLines.set(i, Component.literal(lines.get(i).getString()));
                                 }
 
-                                signText = signText.setMessage(i, Component.literal(buildingView.getBuildingLevel() + ""));
-                                if (!signBlockEntity.getText(true).equals(signText))
+                                signLines.set(i, Component.literal(buildingView.getBuildingLevel() + ""));
+                                final SignText signText = new SignText(signLines, signLines, net.minecraft.world.item.DyeColor.BLACK, false);
+                                if (!signBlockEntity.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT).equals(signText))
                                 {
-                                    signBlockEntity.setText(signText, true);
+                                    signBlockEntity.updateText(old -> signText, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
                                 }
-                                if (!signBlockEntity.getText(false).equals(signText))
+                                if (!signBlockEntity.getText(net.minecraft.world.level.block.entity.SignTextSlot.BACK).equals(signText))
                                 {
-                                    signBlockEntity.setText(signText, false);
+                                    signBlockEntity.updateText(old -> signText, net.minecraft.world.level.block.entity.SignTextSlot.BACK);
                                 }
                             }
                         }
