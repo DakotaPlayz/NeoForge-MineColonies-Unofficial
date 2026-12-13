@@ -39,7 +39,6 @@ import net.minecraft.core.Direction.Plane;
  */
 public class BlockConstructionTape extends AbstractBlockMinecoloniesConstructionTape<BlockConstructionTape>
 {
-    public static final MapCodec<BlockConstructionTape> CODEC = simpleCodec(BlockConstructionTape::new);
 
     /**
      * This blocks name.
@@ -78,11 +77,6 @@ public class BlockConstructionTape extends AbstractBlockMinecoloniesConstruction
         );
     }
 
-    @Override
-    protected MapCodec<BlockConstructionTape> codec()
-    {
-        return CODEC;
-    }
 
     @Override
     public Identifier getRegistryName()
