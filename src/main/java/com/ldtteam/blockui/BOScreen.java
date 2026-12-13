@@ -12,7 +12,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Objects;
 
@@ -154,7 +153,7 @@ public class BOScreen extends Screen
     {
         // keys without printable representation
         final int key = event.key();
-        if (key >= 0 && key <= GLFW.GLFW_KEY_LAST)
+        if (key >= 0 && key <= (org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_COUNT - 1))
         {
             try
             {
@@ -198,13 +197,13 @@ public class BOScreen extends Screen
         final int keyCode = event.button();
         try
         {
-            if (keyCode == GLFW.GLFW_MOUSE_BUTTON_LEFT)
+            if (keyCode == org.lwjgl.sdl.SDLMouse.SDL_BUTTON_LEFT)
             {
                 // Adjust coordinate to origin of window
                 isMouseLeftDown = true;
                 return window.click(mx, my);
             }
-            else if (keyCode == GLFW.GLFW_MOUSE_BUTTON_RIGHT)
+            else if (keyCode == org.lwjgl.sdl.SDLMouse.SDL_BUTTON_RIGHT)
             {
                 return window.rightClick(mx, my);
             }
@@ -263,7 +262,7 @@ public class BOScreen extends Screen
     public boolean mouseReleased(final MouseButtonEvent event)
     {
         final int keyCode = event.button();
-        if (keyCode == GLFW.GLFW_MOUSE_BUTTON_LEFT)
+        if (keyCode == org.lwjgl.sdl.SDLMouse.SDL_BUTTON_LEFT)
         {
             // Adjust coordinate to origin of window
             isMouseLeftDown = false;
