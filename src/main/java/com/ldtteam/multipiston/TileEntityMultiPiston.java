@@ -207,9 +207,9 @@ public class TileEntityMultiPiston extends BlockEntity implements IRotatableBloc
         {
             final BlockState blockToMove = level.getBlockState(worldPosition.relative(currentDirection, 1));
             if (blockToMove.getBlock() == Blocks.AIR
-                  || blockToMove.getPistonPushReaction() == PushReaction.IGNORE
-                  || blockToMove.getPistonPushReaction() == PushReaction.DESTROY
-                  || blockToMove.getPistonPushReaction() == PushReaction.BLOCK
+                  || blockToMove.getPistonPushReaction() == PushReaction.IGNORE_ENTITY
+                  || blockToMove.getPistonPushReaction() == PushReaction.POPPED
+                  || blockToMove.getPistonPushReaction() == PushReaction.IMMOVEABLE
                   || (blockToMove.getBlock() instanceof net.minecraft.world.level.block.EntityBlock
                 && !BuiltInRegistries.BLOCK.getKey(blockToMove.getBlock()).getNamespace().equals("domum_ornamentum")) && !blockToMove.is(ModBlocks.MOVEABLE_ENTITY_BLOCKS)
                   || blockToMove.getBlock() == Blocks.BEDROCK)
