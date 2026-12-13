@@ -115,7 +115,7 @@ public final class AssetProvisioner
      *       {@code humanoid_baby/} (children wearing the santa hat showed a solid red cube).</li>
      * </ul>
      */
-    private static final String MARKER_FORMAT = "port26-11";
+    private static final String MARKER_FORMAT = "port26-12";
 
     /** Progress report interval for streamed downloads (250 ms). */
     private static final long PROGRESS_REPORT_INTERVAL_NANOS = 250_000_000L;
