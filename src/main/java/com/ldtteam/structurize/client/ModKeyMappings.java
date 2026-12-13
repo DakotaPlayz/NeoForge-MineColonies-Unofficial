@@ -62,9 +62,9 @@ public class ModKeyMappings
     public static final Lazy<KeyMapping> MOVE_RIGHT = Lazy.of(() -> new KeyMapping("key.structurize.move_right",
             BLUEPRINT_WINDOW, InputConstants.Type.KEYBOARD, InputConstants.KEY_RIGHT, CATEGORY));
     public static final Lazy<KeyMapping> MOVE_UP = Lazy.of(() -> new KeyMapping("key.structurize.move_up",
-            BLUEPRINT_WINDOW, InputConstants.Type.KEYBOARD, InputConstants.KEY_ADD, CATEGORY));
+            BLUEPRINT_WINDOW, InputConstants.Type.KEYBOARD, org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_KP_PLUS, CATEGORY));
     public static final Lazy<KeyMapping> MOVE_DOWN = Lazy.of(() -> new KeyMapping("key.structurize.move_down",
-            BLUEPRINT_WINDOW, InputConstants.Type.KEYBOARD, InputConstants.KEY_SUBTRACT, CATEGORY));
+            BLUEPRINT_WINDOW, InputConstants.Type.KEYBOARD, org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_KP_MINUS, CATEGORY));
     public static final Lazy<KeyMapping> ROTATE_CW = Lazy.of(() -> new KeyMapping("key.structurize.rotate_cw",
             BLUEPRINT_WINDOW, KeyModifier.SHIFT, InputConstants.Type.KEYBOARD, InputConstants.KEY_RIGHT, CATEGORY));
     public static final Lazy<KeyMapping> ROTATE_CCW = Lazy.of(() -> new KeyMapping("key.structurize.rotate_ccw",
