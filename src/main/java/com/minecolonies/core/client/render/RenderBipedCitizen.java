@@ -274,7 +274,7 @@ public class RenderBipedCitizen extends MobRenderer<AbstractEntityCitizen, Citiz
         {
             poseStack.pushPose();
             poseStack.translate(state.nameTagAttachment.x, state.nameTagAttachment.y + 0.9, state.nameTagAttachment.z);
-            poseStack.mulPose(camera.orientation);
+            poseStack.rotate(camera.orientation);
             poseStack.scale(0.025F, -0.025F, 0.025F);
 
             submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.worldEntityIcon(state.statusIcon), (pose, buffer) -> {
