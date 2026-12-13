@@ -31,7 +31,6 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.gui.GuiLayer;
 import net.neoforged.neoforge.common.NeoForge;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -53,8 +52,8 @@ public final class BuilderResourceHud
     private static final String NS = "minecolonies_hud";
 
     private static final KeyMapping.Category CATEGORY = new KeyMapping.Category(Identifier.fromNamespaceAndPath(NS, "hud"));
-    private static final KeyMapping          OPEN_KEY = new KeyMapping("key." + NS + ".open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY);
-    private static final KeyMapping          TOGGLE_KEY = new KeyMapping("key." + NS + ".toggle", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), CATEGORY);
+    private static final KeyMapping          OPEN_KEY = new KeyMapping("key." + NS + ".open", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, CATEGORY);
+    private static final KeyMapping          TOGGLE_KEY = new KeyMapping("key." + NS + ".toggle", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);
 
     private static final int ROW_H = 18;
     private static final int PAD   = 4;
