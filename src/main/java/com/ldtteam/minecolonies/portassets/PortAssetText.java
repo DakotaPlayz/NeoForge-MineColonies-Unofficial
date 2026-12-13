@@ -67,7 +67,7 @@ public final class PortAssetText
         Map.entry("portassets.screen.manual.towntalk2", "    put their official jars into the same source-jars folder as well."),
         Map.entry("portassets.status.downloading", "Downloading %s…"),
         Map.entry("portassets.status.extracting", "Extracting %s… %d file(s)"),
-        Map.entry("portassets.status.converting", "Converting to the 26.1 formats… %d file(s)"),
+        Map.entry("portassets.status.converting", "Converting to the 26.3 formats… %d file(s)"),
         Map.entry("portassets.status.ready", "%s ready."));
 
     /** Polish fallbacks for the same keys. */
@@ -110,7 +110,7 @@ public final class PortAssetText
         Map.entry("portassets.screen.manual.towntalk2", "    włóż ich oficjalne jary do tego samego folderu source-jars."),
         Map.entry("portassets.status.downloading", "Pobieranie %s…"),
         Map.entry("portassets.status.extracting", "Rozpakowywanie %s… %d plików"),
-        Map.entry("portassets.status.converting", "Konwersja do formatów 26.1… %d plików"),
+        Map.entry("portassets.status.converting", "Konwersja do formatów 26.3… %d plików"),
         Map.entry("portassets.status.ready", "%s gotowe."));
 
     private PortAssetText()
@@ -143,10 +143,22 @@ public final class PortAssetText
         }
         try
         {
-            return String.format(pattern, args);
+            return args.length == 0 ? pattern : String.format(pattern, args);
         }
         catch (final java.util.IllegalFormatException e)
         {
+            final String embedded = fallback(key);
+            if (embedded != null)
+            {
+                try
+                {
+                    return String.format(embedded, args);
+                }
+                catch (final java.util.IllegalFormatException ignored)
+                {
+                    // Malformed localization must never interrupt provisioning.
+                }
+            }
             return pattern;
         }
     }
@@ -177,7 +189,10 @@ public final class PortAssetText
             {
                 if (com.ldtteam.port.compat.I18nCompat.exists(key))
                 {
-                    return net.minecraft.client.resources.language.I18n.get(key);
+                    // Read the unformatted template: I18n.get(key) attempts to
+                    // substitute zero arguments and emits "Format error" for
+                    // progress messages containing placeholders.
+                    return net.minecraft.locale.Language.getInstance().getOrDefault(key);
                 }
             }
             catch (final Throwable ignored)
