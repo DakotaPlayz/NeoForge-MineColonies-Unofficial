@@ -168,7 +168,7 @@ public class EntityMercenaryAI extends Goal
 
                     if (!ItemStackUtils.isEmpty(stack))
                     {
-                        entity.swing(InteractionHand.OFF_HAND);
+                        entity.swing(InteractionHand.OFF_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT);
                         MessageUtils.format(MESSAGE_INFO_COLONY_MERCENARY_STEAL_BUILDING, stack.getHoverName().getString()).sendTo(entity.getColony()).forAllPlayers();
                     }
                 }
@@ -237,7 +237,7 @@ public class EntityMercenaryAI extends Goal
         // Check if we can attack
         if (distance < MELEE_ATTACK_DIST && attacktimer == 0)
         {
-            entity.swing(InteractionHand.MAIN_HAND);
+            entity.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT);
             entity.playSound(MercenarySounds.mercenaryAttack, 0.55f, 1.0f);
             // PORT26 (NPE fix): capture the target locally — the hurt() call can kill it, and
             // the death/raid cleanup (raider despawn clears mercenary targets) runs synchronously
