@@ -124,4 +124,9 @@ public class LineSegmentAdapter implements VertexConsumer
         // normals are derived from the segment pair — explicit normals are ignored
         return this;
     }
+    @Override
+    public VertexConsumer setUv3(final float u, final float v)
+    {
+        return this;
+    }
 }
