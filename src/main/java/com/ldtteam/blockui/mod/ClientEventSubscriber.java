@@ -27,7 +27,6 @@ import net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.minecraft.util.profiling.Profiler;
-import org.lwjgl.glfw.GLFW;
 
 import java.nio.file.Path;
 import java.util.function.Consumer;
@@ -47,7 +46,7 @@ public class ClientEventSubscriber
         {
             // PORT26: InputConstants#isKeyDown now takes the Window object itself
             // (com.mojang.blaze3d.platform.Window), not the raw long handle.
-            if (InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), GLFW.GLFW_KEY_X))
+            if (InputConstants.isKeyDown(InputConstants.KEY_X))
             {
                 final BOWindow window = new BOWindow();
                 int id = 0;
