@@ -1307,8 +1307,10 @@ final class PortAssetConverter
         if (element.isJsonObject())
         {
             final JsonObject obj = element.getAsJsonObject();
-            if (obj.has("condition") && obj.get("condition").isJsonPrimitive()
-                  && "minecraft:entity_properties".equals(obj.get("condition").getAsString())
+            // Recognize both the legacy and the already migrated loot condition.
+            final JsonElement conditionType = obj.has("condition") ? obj.get("condition") : obj.get("type");
+            if (conditionType != null && conditionType.isJsonPrimitive()
+                  && "minecraft:entity_properties".equals(conditionType.getAsString())
                   && obj.has("predicate") && obj.get("predicate").isJsonObject())
             {
                 changed |= rewriteEntityPredicate(obj.getAsJsonObject("predicate"));
