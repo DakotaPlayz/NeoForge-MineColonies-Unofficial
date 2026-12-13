@@ -42,7 +42,6 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModList;
@@ -687,7 +686,7 @@ public class CompatibilityManager implements ICompatibilityManager
                 discoverOres(item);
                 discoverPlantables(item);
                 discoverFood(item);
-                discoverFuel(item, level.fuelValues());
+                discoverFuel(item);
                 discoverBeekeeperFlowers(item, tempFlowers);
 
                 creativeModeTabMap.put(new ItemStorage(item), tab);
@@ -812,10 +811,10 @@ public class CompatibilityManager implements ICompatibilityManager
     /**
      * Create complete list of fuel items.
      */
-    private void discoverFuel(final ItemStack stack, final FuelValues fuelValues)
+    private void discoverFuel(final ItemStack stack)
     {
-        // PORT26: FurnaceBlockEntity#isFuel removed -> Level#fuelValues
-        if (fuelValues.isFuel(stack))
+        // 26.3: fuel eligibility is an item data component.
+        if (stack.has(net.minecraft.core.component.DataComponents.COOKING_FUEL))
         {
             fuel.add(new ItemStorage(stack));
         }
