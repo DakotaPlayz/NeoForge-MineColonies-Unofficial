@@ -838,6 +838,8 @@ final class PortAssetConverter
             }
         }
 
+        changed |= migrate263RegistryData(parsed, rel);
+
         // PORT26.2: entity predicates became a map of sub-predicates ("type" -> "entity_type", ...)
         changed |= convertEntityPredicates(parsed);
 
@@ -851,6 +853,73 @@ final class PortAssetConverter
         if (changed)
         {
             Files.writeString(file, GSON.toJson(result), StandardCharsets.UTF_8);
+        }
+        return changed;
+    }
+
+    /** Migrate registry JSON, not schematic NBT or arbitrary model fields. */
+    private static boolean migrate263RegistryData(final JsonElement element, final String rel)
+    {
+        boolean changed = false;
+        if (element.isJsonArray())
+        {
+            for (final JsonElement child : element.getAsJsonArray())
+                changed |= migrate263RegistryData(child, rel);
+        }
+        else if (element.isJsonObject())
+        {
+            final JsonObject object = element.getAsJsonObject();
+            if (rel.startsWith("worldgen/processor_list/") && object.has("Name")
+                && object.get("Name").isJsonPrimitive() && !object.has("id")
+                && object.entrySet().stream().allMatch(e -> e.getKey().equals("Name") || e.getKey().equals("Properties")))
+            {
+                object.add("id", object.remove("Name"));
+                if (object.has("Properties"))
+                    object.add("properties", object.remove("Properties"));
+                changed = true;
+            }
+            if (rel.startsWith("worldgen/structure/") && object.has("type")
+                && object.has("minCount") && object.has("maxCount") && !object.has("count"))
+            {
+                final JsonElement min = object.remove("minCount");
+                final JsonElement max = object.remove("maxCount");
+                if (min.equals(max))
+                {
+                    object.add("count", min);
+                }
+                else
+                {
+                    final JsonObject count = new JsonObject();
+                    count.addProperty("type", "minecraft:uniform");
+                    count.add("min_inclusive", min);
+                    count.add("max_inclusive", max);
+                    object.add("count", count);
+                }
+                changed = true;
+            }
+            if (rel.startsWith("enchantment/") && object.has("condition")
+                && object.get("condition").isJsonPrimitive() && !object.has("type"))
+            {
+                object.add("type", object.remove("condition"));
+                changed = true;
+            }
+            if (rel.startsWith("enchantment/") && object.has("requirements")
+                && object.get("requirements").isJsonArray())
+            {
+                final JsonArray conditions = object.getAsJsonArray("requirements");
+                if (conditions.size() == 1)
+                    object.add("requirements", conditions.get(0));
+                else
+                {
+                    final JsonObject all = new JsonObject();
+                    all.addProperty("type", "minecraft:all_of");
+                    all.add("terms", conditions);
+                    object.add("requirements", all);
+                }
+                changed = true;
+            }
+            for (final JsonElement child : List.copyOf(object.entrySet()).stream().map(java.util.Map.Entry::getValue).toList())
+                changed |= migrate263RegistryData(child, rel);
         }
         return changed;
     }
