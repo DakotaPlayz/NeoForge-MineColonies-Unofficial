@@ -140,6 +140,18 @@ public class PortAssetPackSources
             // regenerate pack.mcmeta for the CURRENT pack formats before the meta read
             AssetProvisioner.ensurePackMcmeta(owner);
 
+            if (packType == PackType.CLIENT_RESOURCES && "minecolonies".equals(owner))
+            {
+                try
+                {
+                    PortAssetConverter.repairCachedFarmlandModels(storeDir);
+                }
+                catch (final Exception e)
+                {
+                    MineColonies.LOGGER.error("port-assets: farmland model repair failed", e);
+                }
+            }
+
             // Cached assets can outlive a jar update. Recheck the affected
             // registry file before any server-side resource reads take place.
             if (packType == PackType.SERVER_DATA && "minecolonies".equals(owner))
