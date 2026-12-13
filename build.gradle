@@ -378,3 +378,20 @@ publishing {
 }
 
 
+
+
+// Transitional inventory bridge: relocate old imports at build time rather than
+// defining classes inside NeoForge's own namespace. The LGPL source is checked in.
+// Replace this generated-source migration with native ResourceHandler call sites
+// as each inventory subsystem is converted and tested.
+def prepareLegacyInventorySources = tasks.register('prepareLegacyInventorySources', Sync) {
+    from('src/main/java') {
+        filteringCharset = 'UTF-8'
+        filter { String line ->
+            line.replace('net.neoforged.neoforge.items.', 'com.minecolonies.compat.legacyitems.')
+        }
+    }
+    into(layout.buildDirectory.dir('generated/sources/legacyInventory/java'))
+}
+sourceSets.main.java.setSrcDirs([])
+sourceSets.main.java.srcDir(prepareLegacyInventorySources)
