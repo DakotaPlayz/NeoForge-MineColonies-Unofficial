@@ -115,7 +115,7 @@ public class TileEntityNamedGraveRenderer implements BlockEntityRenderer<TileEnt
                 case NORTH:
                     matrixStack.translate(0.5f, 1.18F, 0.48F); //in front of the center point of the name plate
                     matrixStack.scale(0.006F, -0.006F, 0.006F); //size of the text font
-                    matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_NORTH));
+                    matrixStack.rotate(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_NORTH));
                     break;
                 case SOUTH:
                     matrixStack.translate(0.5f, 1.18F, 0.54F); //in front of the center point of the name plate
@@ -126,12 +126,12 @@ public class TileEntityNamedGraveRenderer implements BlockEntityRenderer<TileEnt
                 case EAST:
                     matrixStack.translate(0.54f, 1.18F, 0.5F); //in front of the center point of the name plate
                     matrixStack.scale(0.006F, -0.006F, 0.006F); //size of the text font
-                    matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_EAST));
+                    matrixStack.rotate(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_EAST));
                     break;
                 case WEST:
                     matrixStack.translate(0.48f, 1.18F, 0.5F); //in front of the center point of the name plate
                     matrixStack.scale(0.006F, -0.006F, 0.006F); //size of the text font
-                    matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_WEST));
+                    matrixStack.rotate(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_WEST));
                     break;
             }
 
