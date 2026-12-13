@@ -261,7 +261,7 @@ public final class WorkerUtil
                         {
                             if (BlockEntity.loadStatic(te.getPos(), te.getState(), te.getTileEntityData(), level.registryAccess()) instanceof SignBlockEntity sign)
                             {
-                                if (sign.getFrontText().getMessage(0, false).getString().equals(LEVEL_SIGN_TEXT))
+                                if (sign.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT).getMessage(0, false).getString().equals(LEVEL_SIGN_TEXT))
                                 {
                                     // try to make an anchor in 0,0,0 instead of the middle of the structure
                                     return pos.subtract(structure.getPrimaryBlockOffset()).offset(localPos);
@@ -293,14 +293,11 @@ public final class WorkerUtil
             {
                 final BlockState blockState = world.getBlockState(levelSignPos);
 
-                final SignText text = new SignText()
-                    .setMessage(0, Component.translatableEscape(MINER_MINE_NODE).append(": " + levelId))
-                    .setMessage(1, Component.literal("Y: " + (level.getDepth() + 1)))
-                    .setMessage(2, Component.translatableEscape(MINER_NODES).append(": " + level.getNumberOfBuiltNodes()))
-                    .setMessage(3, Component.literal(""));
+                final java.util.List<Component> signLines = java.util.List.of(Component.translatableEscape(MINER_MINE_NODE).append(": " + levelId), Component.literal("Y: " + (level.getDepth() + 1)), Component.translatableEscape(MINER_NODES).append(": " + level.getNumberOfBuiltNodes()), Component.literal(""));
+                final SignText text = new SignText(signLines, signLines, net.minecraft.world.item.DyeColor.BLACK, false);
 
-                teLevelSign.setText(text, true);
-                teLevelSign.setText(text, false);
+                teLevelSign.updateText(old -> text, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+                teLevelSign.updateText(old -> text, net.minecraft.world.level.block.entity.SignTextSlot.BACK);
 
                 teLevelSign.setChanged();
                 world.sendBlockUpdated(levelSignPos, blockState, blockState, 3);
