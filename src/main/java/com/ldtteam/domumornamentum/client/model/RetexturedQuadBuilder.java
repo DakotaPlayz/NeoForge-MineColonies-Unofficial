@@ -173,9 +173,12 @@ public final class RetexturedQuadBuilder
           targetSprite,
           targetQuad.materialInfo().layer(),
           targetQuad.materialInfo().itemRenderType(),
+          targetQuad.materialInfo().itemGlintRenderType(),
+          targetQuad.materialInfo().itemGlintSpecialRenderType(),
           tintIndex,
-          targetQuad.materialInfo().shade(),
-          targetQuad.materialInfo().lightEmission());
+          targetQuad.materialInfo().shadeDirectionOverride(),
+          targetQuad.materialInfo().lightEmission(),
+          targetQuad.materialInfo().ambientOcclusion());
 
         // PORT26 FIX v5 (0.4.5, GUI items pale/flat with Sodium installed): the retextured
         // quad MUST carry the NeoForge per-vertex normals and colors of the SOURCE quad.
