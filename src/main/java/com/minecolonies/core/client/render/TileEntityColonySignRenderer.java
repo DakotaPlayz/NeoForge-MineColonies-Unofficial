@@ -118,7 +118,7 @@ public class TileEntityColonySignRenderer implements BlockEntityRenderer<TileEnt
 
         matrixStack.pushPose();
         matrixStack.translate(0.5, 0.5, 0.5);
-        matrixStack.mulPose(Axis.YP.rotationDegrees(state.relativeRotationToColony));
+        matrixStack.rotate(Axis.YP.rotationDegrees(state.relativeRotationToColony));
         matrixStack.translate(-0.5, -0.5, -0.5);
         submitSingleBlock(state, matrixStack, submitNodeCollector, state.connected);
         matrixStack.popPose();
@@ -179,10 +179,10 @@ public class TileEntityColonySignRenderer implements BlockEntityRenderer<TileEnt
     {
         matrixStack.pushPose();
         matrixStack.translate(0.5f, 0.5F, 0.5f);
-        matrixStack.mulPose(Axis.YP.rotationDegrees(state.relativeRotationToColony));
+        matrixStack.rotate(Axis.YP.rotationDegrees(state.relativeRotationToColony));
         if (mirrored)
         {
-            matrixStack.mulPose(Axis.YP.rotationDegrees(180));
+            matrixStack.rotate(Axis.YP.rotationDegrees(180));
         }
         matrixStack.translate(-0.0f, -0.1F, 0.2f);
 
