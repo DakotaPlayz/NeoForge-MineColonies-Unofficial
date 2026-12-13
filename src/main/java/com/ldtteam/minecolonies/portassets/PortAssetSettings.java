@@ -17,7 +17,7 @@ import org.jetbrains.annotations.Nullable;
  * <p>Plain Gson POJO (the port already uses Gson for all JSON IO — e.g.
  * {@code com.ldtteam.common.language.LanguageHandler}). Fields:</p>
  * <ul>
- *   <li>{@code mode} — {@code "auto"} (default; offer to download on first launch),
+ *   <li>{@code mode} — {@code "auto"} (default; download missing assets on first launch),
  *       {@code "manual"} (never download, but still load an existing store and show the
  *       manual-install instructions), {@code "off"} (never show anything, only load an
  *       existing store).</li>
@@ -35,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
 public final class PortAssetSettings
 {
     /**
-     * Provisioning mode: automatic download offered on first launch (default).
+     * Provisioning mode: automatic download started on first launch (default).
      */
     public static final String MODE_AUTO = "auto";
 
