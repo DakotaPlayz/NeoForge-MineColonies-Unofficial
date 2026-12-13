@@ -173,20 +173,20 @@ public class TileEntityScarecrowRenderer implements BlockEntityRenderer<Abstract
         matrixStack.pushPose();
         //Set viewport to tile entity position to render it
         matrixStack.translate(BLOCK_MIDDLE, YOFFSET, BLOCK_MIDDLE);
-        matrixStack.mulPose(Axis.ZP.rotationDegrees(ROTATION));
+        matrixStack.rotate(Axis.ZP.rotationDegrees(ROTATION));
 
         if (state.facing != null)
         {
             switch (state.facing)
             {
                 case EAST:
-                    matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_EAST));
+                    matrixStack.rotate(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_EAST));
                     break;
                 case SOUTH:
-                    matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_SOUTH));
+                    matrixStack.rotate(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_SOUTH));
                     break;
                 case WEST:
-                    matrixStack.mulPose(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_WEST));
+                    matrixStack.rotate(Axis.YP.rotationDegrees(BASIC_ROTATION * ROTATE_WEST));
                     break;
                 default:
                     //don't rotate at all.
@@ -226,7 +226,7 @@ public class TileEntityScarecrowRenderer implements BlockEntityRenderer<Abstract
     {
         matrixStack.pushPose();
 
-        matrixStack.mulPose(Axis.ZP.rotationDegrees(180f));
+        matrixStack.rotate(Axis.ZP.rotationDegrees(180f));
         matrixStack.translate(0.6f, -0.6f, -0.375f);
 
         matrixStack.scale(0.75f, 0.65f, 0.75f);
