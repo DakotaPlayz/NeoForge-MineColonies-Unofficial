@@ -634,12 +634,13 @@ public class PortAssetNoticeScreen extends Screen
     /**
      * Starts the background provisioning run (guarded — never twice at once).
      */
-    private void startDownload()
+    void startDownload()
     {
         if (!RUNNING.compareAndSet(false, true))
         {
             return;
         }
+        MineColonies.LOGGER.info("port-assets: starting provisioning of missing external assets");
         failed = false;
         finished = false;
         terminal = false;
@@ -688,7 +689,19 @@ public class PortAssetNoticeScreen extends Screen
             final Minecraft minecraft = Minecraft.getInstance();
             // both title-screen and in-world contexts are safe here — this is exactly the
             // vanilla F3+T path (repository reload + LoadingOverlay)
-            minecraft.reloadResourcePacks().thenRun(() -> minecraft.execute(this::afterReload));
+            minecraft.reloadResourcePacks().whenComplete((unused, failure) -> minecraft.execute(() -> {
+                if (failure == null)
+                {
+                    afterReload();
+                }
+                else
+                {
+                    MineColonies.LOGGER.error("port-assets: resource reload failed after provisioning", failure);
+                    terminal = true;
+                    status = PortAssetText.format("portassets.screen.status.restart");
+                    rebuildIfActive();
+                }
+            }));
         }
         else
         {
