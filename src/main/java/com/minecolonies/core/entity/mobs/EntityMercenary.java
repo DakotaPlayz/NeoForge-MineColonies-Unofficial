@@ -465,7 +465,7 @@ public class EntityMercenary extends AbstractFastMinecoloniesEntity implements N
         {
             slapTimer--;
         }
-        updateSwingTime();
+        // Swing progression is managed by the 26.3 LivingEntity tick.
         super.aiStep();
     }
 
