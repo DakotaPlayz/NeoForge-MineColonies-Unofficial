@@ -140,6 +140,21 @@ public class PortAssetPackSources
             // regenerate pack.mcmeta for the CURRENT pack formats before the meta read
             AssetProvisioner.ensurePackMcmeta(owner);
 
+            // Cached assets can outlive a jar update. Recheck the affected
+            // registry file before any server-side resource reads take place.
+            if (packType == PackType.SERVER_DATA && "minecolonies".equals(owner))
+            {
+                try
+                {
+                    PortAssetConverter.repairCachedRaiderEnchantment(storeDir);
+                }
+                catch (final Exception e)
+                {
+                    MineColonies.LOGGER.error("port-assets: cached enchantment repair failed", e);
+                    // Do not silently discard the whole data pack.
+                }
+            }
+
             final PathPackResources.PathResourcesSupplier resources =
                 new PathPackResources.PathResourcesSupplier(storeDir);
             final PackLocationInfo location = new PackLocationInfo(
