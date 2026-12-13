@@ -113,31 +113,6 @@ public class Burnable implements IDeliverable
     }
 
     /**
-     * PORT26: FurnaceBlockEntity#isFuel was removed; fuel values now live on the Level.
-     * The requestable has no level context, so we approximate with the static vanilla burn times.
-     */
-    private static volatile net.minecraft.world.level.block.entity.FuelValues VANILLA_FUEL_VALUES = null;
-
-    private static net.minecraft.world.level.block.entity.FuelValues vanillaFuelValues()
-    {
-        net.minecraft.world.level.block.entity.FuelValues values = VANILLA_FUEL_VALUES;
-        if (values == null)
-        {
-            synchronized (Burnable.class)
-            {
-                values = VANILLA_FUEL_VALUES;
-                if (values == null)
-                {
-                    values = net.minecraft.world.level.block.entity.FuelValues.vanillaBurnTimes(
-                      net.minecraft.data.registries.VanillaRegistries.createLookup(), net.minecraft.world.flag.FeatureFlagSet.of());
-                    VANILLA_FUEL_VALUES = values;
-                }
-            }
-        }
-        return values;
-    }
-
-    /**
      * Static vanilla fuel check (PORT26 replacement for {@code FurnaceBlockEntity#isFuel}).
      *
      * @param stack the stack to check.
@@ -145,7 +120,7 @@ public class Burnable implements IDeliverable
      */
     public static boolean isVanillaFuel(@NotNull final ItemStack stack)
     {
-        return stack != null && !stack.isEmpty() && vanillaFuelValues().isFuel(stack);
+        return stack != null && !stack.isEmpty() && stack.has(net.minecraft.core.component.DataComponents.COOKING_FUEL);
     }
 
     @Override
