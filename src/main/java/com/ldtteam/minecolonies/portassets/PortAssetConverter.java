@@ -863,18 +863,24 @@ final class PortAssetConverter
      */
     static synchronized void repairCachedRaiderEnchantment(final Path storeDir) throws IOException
     {
-        final Path file = storeDir.resolve("data/minecolonies/enchantment/raider_damage_enchant.json");
+        repairCachedRegistryFile(storeDir, "enchantment/raider_damage_enchant.json");
+        repairCachedRegistryFile(storeDir, "advancement/production/post_and_stash.json");
+    }
+
+    private static void repairCachedRegistryFile(final Path storeDir, final String rel) throws IOException
+    {
+        final Path file = storeDir.resolve("data/minecolonies").resolve(rel);
         if (!Files.isRegularFile(file))
         {
-            MineColonies.LOGGER.warn("port-assets: missing cached raider enchantment at {}", file);
+            MineColonies.LOGGER.warn("port-assets: missing cached registry file at {}", file);
             return;
         }
         final JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
-        boolean changed = migrate263RegistryData(parsed, "enchantment/raider_damage_enchant.json");
+        boolean changed = migrate263RegistryData(parsed, rel);
         changed |= convertEntityPredicates(parsed);
         if (changed)
         {
-            final Path temp = Files.createTempFile(file.getParent(), "raider-enchant-", ".tmp");
+            final Path temp = Files.createTempFile(file.getParent(), "registry-repair-", ".tmp");
             try
             {
                 Files.writeString(temp, GSON.toJson(parsed), StandardCharsets.UTF_8);
@@ -891,11 +897,11 @@ final class PortAssetConverter
             {
                 Files.deleteIfExists(temp);
             }
-            MineColonies.LOGGER.info("port-assets: repaired cached raider damage enchantment for 26.3");
+            MineColonies.LOGGER.info("port-assets: repaired cached registry file {} for 26.3", rel);
         }
         else
         {
-            MineColonies.LOGGER.info("port-assets: cached raider enchantment checked; no legacy predicate found");
+            MineColonies.LOGGER.info("port-assets: cached registry file {} checked; no legacy predicate found", rel);
         }
     }
 
@@ -938,6 +944,58 @@ final class PortAssetConverter
                     object.add("count", count);
                 }
                 changed = true;
+            }
+            // Advancement location conditions are now single predicates.
+            // Preserve the conjunction of multiple legacy conditions.
+            if (rel.startsWith("advancement/") && object.has("trigger")
+                && object.get("trigger").isJsonPrimitive() && object.has("conditions")
+                && object.get("conditions").isJsonObject())
+            {
+                final String trigger = object.get("trigger").getAsString();
+                if (List.of("minecraft:placed_block", "minecraft:item_used_on_block",
+                    "minecraft:allay_drop_item_on_block", "minecraft:any_block_use",
+                    "minecraft:default_block_use").contains(trigger))
+                {
+                    final JsonObject conditions = object.getAsJsonObject("conditions");
+                    if (conditions.has("location") && conditions.get("location").isJsonArray())
+                    {
+                        final JsonArray legacy = conditions.getAsJsonArray("location");
+                        if (legacy.size() == 1)
+                        {
+                            conditions.add("location", legacy.get(0));
+                        }
+                        else if (legacy.isEmpty())
+                        {
+                            conditions.remove("location");
+                        }
+                        else
+                        {
+                            final JsonObject all = new JsonObject();
+                            all.addProperty("type", "minecraft:all_of");
+                            all.add("terms", legacy);
+                            conditions.add("location", all);
+                        }
+                        changed = true;
+                    }
+                }
+            }
+            if ((rel.startsWith("advancement/") || rel.startsWith("enchantment/"))
+                && object.has("condition") && object.get("condition").isJsonPrimitive())
+            {
+                final String kind = object.get("condition").getAsString();
+                if (kind.equals("minecraft:block_state_property") || kind.equals("block_state_property"))
+                {
+                    object.remove("condition");
+                    object.addProperty("type", "minecraft:match_block");
+                    if (object.has("block") && !object.has("blocks"))
+                        object.add("blocks", object.remove("block"));
+                    changed = true;
+                }
+                else if (!object.has("type"))
+                {
+                    object.add("type", object.remove("condition"));
+                    changed = true;
+                }
             }
             if (rel.startsWith("enchantment/") && object.has("condition")
                 && object.get("condition").isJsonPrimitive() && !object.has("type"))
