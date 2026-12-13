@@ -1395,7 +1395,7 @@ public abstract class AbstractPathJob implements Callable<Path>, IPathJob
             {
                 return false;
             }
-            if (block.blocksMotion() && !(ShapeUtil.isEmpty(shape) || ShapeUtil.max(shape, Direction.Axis.Y) <= 0.1))
+            if (block.isSolid() && !(ShapeUtil.isEmpty(shape) || ShapeUtil.max(shape, Direction.Axis.Y) <= 0.1))
             {
                 if (block.getBlock() instanceof TrapDoorBlock || block.getBlock() instanceof PanelBlock)
                 {
@@ -1454,7 +1454,7 @@ public abstract class AbstractPathJob implements Callable<Path>, IPathJob
                              || block.getBlock() instanceof BlockDecorationController
                              || block.getBlock() instanceof SignBlock
                              || block.getBlock() instanceof AbstractBannerBlock
-                             || !block.blocksMotion(); // PORT26: Properties#hasCollision is private now — cached blocksMotion() flag is the closest cheap check
+                             || !block.isSolid(); // PORT26: Properties#hasCollision is private now — cached blocksMotion() flag is the closest cheap check
                 }
             }
             else if (!pathingOptions.canPassDanger() && PathfindingUtils.isDangerous(block))
