@@ -1,7 +1,6 @@
 package com.ldtteam.blockui.views;
 
 import com.ldtteam.blockui.PaneParams;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * An OverlayView is a full screen View which is displayed on top of the window.
@@ -67,7 +66,7 @@ public class OverlayView extends View
     @Override
     public boolean onKeyTyped(final char ch, final int key)
     {
-        if (isVisible() && key == GLFW.GLFW_KEY_ESCAPE)
+        if (isVisible() && key == org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_ESCAPE)
         {
             setVisible(false);
             return true;
