@@ -137,7 +137,7 @@ public class BlockSetting implements ISetting<BlockItem>
                         return false;
                     }
 
-                    return state.getShape(new SingleStateBlockGetter(state), BlockPos.ZERO, CollisionContext.empty()).equals(Shapes.block()) && state.blocksMotion();
+                    return state.getShape(new SingleStateBlockGetter(state), BlockPos.ZERO, CollisionContext.empty()).equals(Shapes.block()) && state.isSolid();
                 }),
                 (stack, qty) -> {
                     if (stack.isEmpty())
