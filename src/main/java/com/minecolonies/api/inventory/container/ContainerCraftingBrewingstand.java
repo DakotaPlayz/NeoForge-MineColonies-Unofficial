@@ -157,11 +157,11 @@ public class ContainerCraftingBrewingstand extends AbstractContainerMenu
             {
                 if (slot == 3)
                 {
-                    return getWorldObj().potionBrewing().isIngredient(stack);
+                    return com.minecolonies.compat.BrewingRecipes.isIngredient(getWorldObj(), stack);
                 }
                 else if (slot >= 0 && slot < 3)
                 {
-                    return getWorldObj().potionBrewing().isInput(stack);
+                    return com.minecolonies.compat.BrewingRecipes.isInput(getWorldObj(), stack);
                 }
                 else
                 {
@@ -337,12 +337,12 @@ public class ContainerCraftingBrewingstand extends AbstractContainerMenu
                 return ItemStack.EMPTY;
             }
 
-            if (getWorldObj().potionBrewing().isIngredient(stack))
+            if (com.minecolonies.compat.BrewingRecipes.isIngredient(getWorldObj(), stack))
             {
                 setInput(stack);
                 return ItemStack.EMPTY;
             }
-            else if (getWorldObj().potionBrewing().isInput(stack) && stack.getCount() == 1)
+            else if (com.minecolonies.compat.BrewingRecipes.isInput(getWorldObj(), stack) && stack.getCount() == 1)
             {
                 setContainer(stack);
                 return ItemStack.EMPTY;
