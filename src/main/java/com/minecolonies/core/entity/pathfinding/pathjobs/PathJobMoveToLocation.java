@@ -41,7 +41,7 @@ public class PathJobMoveToLocation extends AbstractPathJob implements IDestinati
         super(world, start, end, new PathResult<PathJobMoveToLocation>(), entity);
 
         maxNodes += range;
-        this.destination = new BlockPos(end);
+        this.destination = new BlockPos(end.getX(), end.getY(), end.getZ());
 
         extraNodes = 4;
     }
