@@ -55,7 +55,7 @@ public class BlockConstructionTape extends AbstractBlockMinecoloniesConstruction
                 .mapColor(MapColor.PLANT)
                 .sound(SoundType.WOOD)
                 .replaceable()
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .isRedstoneConductor((state, getter, pos) -> false)
                 .forceSolidOff()
                 .strength(0.0f).noCollision().noLootTable());
