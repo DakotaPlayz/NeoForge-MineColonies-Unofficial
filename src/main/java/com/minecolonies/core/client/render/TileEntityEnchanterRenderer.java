@@ -104,8 +104,8 @@ public class TileEntityEnchanterRenderer implements BlockEntityRenderer<TileEnti
         matrixStack.pushPose();
         matrixStack.translate(0.5D, 0.75D, 0.5D);
         matrixStack.translate(0.0D, 0.1F + Mth.sin(state.time * 0.1F) * 0.01F, 0.0D);
-        matrixStack.mulPose(Axis.YP.rotation(-state.yRot));
-        matrixStack.mulPose(Axis.ZP.rotationDegrees(80.0F));
+        matrixStack.rotate(Axis.YP.rotation(-state.yRot));
+        matrixStack.rotate(Axis.ZP.rotationDegrees(80.0F));
         final float flipA = Mth.frac(state.flip + 0.25F) * 1.6F - 0.3F;
         final float flipB = Mth.frac(state.flip + 0.75F) * 1.6F - 0.3F;
         final BookModel.State bookState =
