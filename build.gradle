@@ -151,9 +151,9 @@ dependencies {
     // 26.2: JourneyMap says "Implements JourneyMap API v26.2-2.0.0" -> artifact version assumed 26.2-2.0.0
     // (2.0.0-26.2 does NOT exist). If Gradle cannot resolve it, open
     // https://maven.blamejared.com/info/journeymap/journeymap-api-neoforge/ in a browser and use the exact folder name.
-    compileOnly "info.journeymap:journeymap-api-neoforge:26.2-2.0.0"
+    compileOnly "info.journeymap:journeymap-api-neoforge:26.3-2.0.0"
     // pełny mod TYLKO do runów dev — only used if you drop the jar in libs/ (optional):
-    def jmFull = file("libs/journeymap-neoforge-26.2-6.0.3.jar")
+    def jmFull = file("libs/journeymap-neoforge-26.3.jar")
     if (jmFull.exists()) {
         localRuntime files(jmFull)
     }
@@ -166,7 +166,7 @@ dependencies {
     compileOnly "maven.modrinth:dynamictrees:1.8.0-BETA04"
 
     // 26.2: Iris has no confirmed 26.2 build (Sodium notes say Iris 1.11.1 is not compatible) -> removed from dev runtime.
-    localRuntime "maven.modrinth:sodium:mc26.2-0.9.1-neoforge"
+    // Keep shader mods out of baseline dev runtime until 26.3 integration is tested.
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
