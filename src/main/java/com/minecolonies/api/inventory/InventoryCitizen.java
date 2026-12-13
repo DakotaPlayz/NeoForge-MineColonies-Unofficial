@@ -375,7 +375,11 @@ public class InventoryCitizen implements IItemHandlerModifiable, Nameable
         {
             // The 4 parameter inner call from forge is for adding a callback to alter the damage caused,
             // but unlike its description does not actually damage the item(despite the same function name). So used to just calculate the damage.
-            stack.hurtAndBreak(stack.getItem().damageItem(stack, amount, entityIn, onBroken), (ServerLevel) entityIn.level(), entityIn, onBroken);
+            if (entityIn != null && entityIn.level() instanceof ServerLevel serverLevel)
+            {
+                final Consumer<ItemStack> breakCallback = broken -> { if (onBroken != null) onBroken.accept(broken.getItem()); };
+                stack.hurtAndBreak(stack.getItem().damageItem(stack, amount, entityIn, breakCallback), serverLevel, entityIn, breakCallback);
+            }
 
             if (ItemStackUtils.isEmpty(stack))
             {
