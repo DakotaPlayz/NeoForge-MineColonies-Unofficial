@@ -102,12 +102,12 @@ public final class ModBlocks implements IModBlocks {
         for (final TimberFrameType blockType : TimberFrameType.values()) {
             TIMBER_FRAMES.add(registerWithItem(blockType.getName(),
               props -> new TimberFrameBlock(blockType, props),
-              p -> p.mapColor(MapColor.WOOD).pushReaction(PushReaction.PUSH_ONLY).strength(3F, 1F).noOcclusion(),
+              p -> p.mapColor(MapColor.WOOD).pushReaction(PushReaction.PUSH).strength(3F, 1F).noOcclusion(),
               TimberFrameBlockItem::new));
         }
         DYNAMIC_TIMBER_FRAME = registerWithItem("dynamic_timberframe",
           DynamicTimberFrameBlock::new,
-          p -> p.mapColor(MapColor.WOOD).pushReaction(PushReaction.PUSH_ONLY).strength(3F, 1F).noOcclusion(),
+          p -> p.mapColor(MapColor.WOOD).pushReaction(PushReaction.PUSH).strength(3F, 1F).noOcclusion(),
           DynamicTimberFrameBlockItem::new);
 
         SHINGLE = registerWithItem("shingle", ShingleBlock::new,
@@ -146,7 +146,7 @@ public final class ModBlocks implements IModBlocks {
         {
             FRAMED_LIGHT.add(registerWithItem(blockType.getName(),
               props -> new FramedLightBlock(blockType, props),
-              p -> p.mapColor(MapColor.WOOD).pushReaction(PushReaction.PUSH_ONLY).strength(3F, 1F).noOcclusion().lightLevel(state -> 15),
+              p -> p.mapColor(MapColor.WOOD).pushReaction(PushReaction.PUSH).strength(3F, 1F).noOcclusion().lightLevel(state -> 15),
               FramedLightBlockItem::new));
         }
 
