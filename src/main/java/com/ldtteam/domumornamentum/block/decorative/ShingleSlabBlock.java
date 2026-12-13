@@ -70,7 +70,6 @@ import static net.minecraft.core.Direction.WEST;
  */
 public class ShingleSlabBlock extends AbstractBlockDirectional<ShingleSlabBlock> implements SimpleWaterloggedBlock, IMateriallyTexturedBlock, ICachedItemGroupBlock, EntityBlock
 {
-    public static final MapCodec<ShingleSlabBlock> CODEC = simpleCodec(ShingleSlabBlock::new);
     public static final List<IMateriallyTexturedBlockComponent> COMPONENTS = ImmutableList.<IMateriallyTexturedBlockComponent>builder()
                                                                                .add(new SimpleRetexturableComponent(Identifier.withDefaultNamespace("block/oak_planks"), ModTags.SHINGLES_ROOF, Blocks.OAK_PLANKS))
                                                                                .add(new SimpleRetexturableComponent(Identifier.withDefaultNamespace("block/dark_oak_planks"), ModTags.SHINGLES_SUPPORT, Blocks.DARK_OAK_PLANKS))
@@ -117,11 +116,6 @@ public class ShingleSlabBlock extends AbstractBlockDirectional<ShingleSlabBlock>
         registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false));
     }
 
-    @Override
-    protected MapCodec<ShingleSlabBlock> codec()
-    {
-        return CODEC;
-    }
 
     // Deprecated here just means that you should not use this method when referencing a block, and instead it's blockstate <- Forge's Discord
     @NotNull
