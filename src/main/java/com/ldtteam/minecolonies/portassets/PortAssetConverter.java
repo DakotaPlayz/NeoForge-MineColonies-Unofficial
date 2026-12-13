@@ -789,6 +789,38 @@ final class PortAssetConverter
                 // 1.21.1 ingredient objects -> 26.1 strings ("X" / "#X")
                 changed |= convertRecipeIngredients(root);
             }
+            else if (rel.startsWith("advancement/"))
+            {
+                // 26.3 recipe-unlocked criteria use holder sets, including
+                // advancements supplied by the locally provisioned upstream jar.
+                if (root.has("criteria") && root.get("criteria").isJsonObject())
+                {
+                    for (final JsonElement entry : root.getAsJsonObject("criteria").asMap().values())
+                    {
+                        if (!entry.isJsonObject()) continue;
+                        final JsonObject criterion = entry.getAsJsonObject();
+                        if (!criterion.has("trigger") || !criterion.get("trigger").isJsonPrimitive()
+                            || !"minecraft:recipe_unlocked".equals(criterion.get("trigger").getAsString())
+                            || !criterion.has("conditions") || !criterion.get("conditions").isJsonObject()) continue;
+                        final JsonObject conditions = criterion.getAsJsonObject("conditions");
+                        if (conditions.has("recipe"))
+                        {
+                            final JsonElement legacy = conditions.remove("recipe");
+                            if (!conditions.has("recipes"))
+                            {
+                                final com.google.gson.JsonArray recipes = new com.google.gson.JsonArray();
+                                if (legacy.isJsonArray()) conditions.add("recipes", legacy);
+                                else
+                                {
+                                    recipes.add(legacy);
+                                    conditions.add("recipes", recipes);
+                                }
+                            }
+                            changed = true;
+                        }
+                    }
+                }
+            }
             else if (rel.startsWith("loot_table/"))
             {
                 // enchantment components drop the "levels" wrapper
