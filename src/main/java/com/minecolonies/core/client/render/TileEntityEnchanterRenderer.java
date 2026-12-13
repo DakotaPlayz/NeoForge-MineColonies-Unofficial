@@ -120,8 +120,7 @@ public class TileEntityEnchanterRenderer implements BlockEntityRenderer<TileEnti
           -1,
           TEXTURE_BOOK,
           this.sprites,
-          0,
-          state.breakProgress);
+          0);
         matrixStack.popPose();
     }
 }
