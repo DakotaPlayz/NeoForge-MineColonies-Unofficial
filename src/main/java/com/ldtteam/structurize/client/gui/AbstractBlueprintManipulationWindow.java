@@ -273,7 +273,7 @@ public abstract class AbstractBlueprintManipulationWindow extends AbstractWindow
     {
         if (ch != 0 || getFocus() != null) return super.onUnhandledKeyTyped(ch, key);
 
-        final InputConstants.Key inputKey = InputConstants.Type.KEYSYM.getOrCreate(key);
+        final InputConstants.Key inputKey = InputConstants.Type.KEYBOARD.getOrCreate(key);
 
         if (ModKeyMappings.MOVE_FORWARD.get().isActiveAndMatches(inputKey))
         {
