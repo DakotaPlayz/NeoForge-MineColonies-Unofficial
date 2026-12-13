@@ -22,19 +22,19 @@ public final class BrewingRecipes
 
     public static boolean isInput(Level level, ItemStack stack)
     {
-        return !stack.isEmpty() && recipes(level).anyMatch(recipe -> recipe.input().test(stack));
+        return !stack.isEmpty() && recipes(level).anyMatch(recipe -> recipe.getInput().test(stack));
     }
 
     public static boolean isIngredient(Level level, ItemStack stack)
     {
-        return !stack.isEmpty() && recipes(level).anyMatch(recipe -> recipe.reagent().test(stack));
+        return !stack.isEmpty() && recipes(level).anyMatch(recipe -> recipe.getReagent().test(stack));
     }
 
     public static ItemStack mix(Level level, ItemStack reagent, ItemStack input)
     {
         if (input.isEmpty() || reagent.isEmpty()) return input;
         BrewingInput pair = new BrewingInput(input, reagent);
-        return recipes(level).filter(recipe -> recipe.matches(pair))
+        return recipes(level).filter(recipe -> recipe.matches(pair, level))
             .findFirst().map(recipe -> recipe.assemble(pair)).orElse(input);
     }
 }
