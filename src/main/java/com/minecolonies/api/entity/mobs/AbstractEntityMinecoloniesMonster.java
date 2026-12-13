@@ -249,7 +249,7 @@ public abstract class AbstractEntityMinecoloniesMonster extends AbstractFastMine
             this.spawnPos = this.blockPosition();
         }
 
-        updateSwingTime();
+        // Swing progression is managed by the 26.3 LivingEntity tick.
         if (collisionCounter > 0)
         {
             collisionCounter--;
