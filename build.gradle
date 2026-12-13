@@ -389,6 +389,11 @@ def prepareLegacyInventorySources = tasks.register('prepareLegacyInventorySource
         filteringCharset = 'UTF-8'
         filter { String line ->
             line.replace('net.neoforged.neoforge.items.', 'com.minecolonies.compat.legacyitems.')
+                .replace('import net.minecraft.advancements.predicates.ContextAwarePredicate;', 'import net.minecraft.core.Holder; import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;')
+                .replace('Optional<ContextAwarePredicate>', 'Optional<Holder<LootItemCondition>>')
+                .replace('EntityPredicate.ADVANCEMENT_CODEC', 'net.minecraft.core.RegistryFileCodec.create(net.minecraft.core.registries.Registries.PREDICATE, net.minecraft.world.level.storage.loot.predicates.LootItemCondition.DIRECT_CODEC)')
+                .replace('import net.minecraft.core.RegistryCodecs;', 'import net.minecraft.core.registries.codec.RegistryCodecs;')
+                .replace('RegistryCodecs.homogeneousList(', 'RegistryCodecs.holderSet(')
         }
     }
     into(layout.buildDirectory.dir('generated/sources/legacyInventory/java'))
