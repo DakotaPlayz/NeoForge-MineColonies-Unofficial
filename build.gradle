@@ -439,3 +439,37 @@ def prepareLegacyInventorySources = tasks.register('prepareLegacyInventorySource
 }
 sourceSets.main.java.setSrcDirs([])
 sourceSets.main.java.srcDir(prepareLegacyInventorySources)
+
+
+// 26.3 RecipeUnlockedTrigger accepts a holder set under "recipes", not
+// a single resource key under "recipe". Migrate only the affected criteria
+// in the processed copies, preserving all requirements and rewards.
+tasks.named('processResources').configure {
+    doLast {
+        int converted = 0
+        fileTree(destinationDir).matching {
+            include 'data/*/advancement/**/*.json'
+        }.each { File file ->
+            def root = new groovy.json.JsonSlurper().parse(file)
+            boolean changed = false
+            if (root instanceof Map && root.criteria instanceof Map) {
+                root.criteria.values().each { criterion ->
+                    if (criterion instanceof Map && criterion.trigger == 'minecraft:recipe_unlocked' &&
+                        criterion.conditions instanceof Map && criterion.conditions.containsKey('recipe')) {
+                        def conditions = criterion.conditions
+                        def old = conditions.remove('recipe')
+                        if (!conditions.containsKey('recipes')) {
+                            conditions.recipes = old instanceof List ? old : [old]
+                        }
+                        changed = true
+                    }
+                }
+            }
+            if (changed) {
+                file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(root)) + '\n', 'UTF-8')
+                converted++
+            }
+        }
+        logger.lifecycle("26.3: migrated ${converted} advancement JSON files")
+    }
+}
