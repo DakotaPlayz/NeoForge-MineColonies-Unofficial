@@ -168,7 +168,7 @@ public final class ShipBasedRaiderUtils
 
         allowedShipMaterials.add(BlockBehaviour.BlockStateBase::liquid);
         allowedShipMaterials.add(state -> state.is(BlockTags.ICE));
-        allowedShipMaterials.add(state -> !state.blocksMotion() && state.getFluidState().is(FluidTags.WATER));
+        allowedShipMaterials.add(state -> !state.isSolid() && state.getFluidState().is(FluidTags.WATER));
 
         if (MineColonies.getConfig().getServer().skyRaiders.get())
         {
@@ -251,7 +251,7 @@ public final class ShipBasedRaiderUtils
                 {
                     for (int i = 1; i <= 5; i++)
                     {
-                        if (world.getBlockState(new BlockPos(from.getX() + (x * xDir), baseY + i, from.getZ() + (z * zDir))).blocksMotion())
+                        if (world.getBlockState(new BlockPos(from.getX() + (x * xDir), baseY + i, from.getZ() + (z * zDir))).isSolid())
                         {
                             suitableBlock = false;
                             break;
@@ -331,7 +331,7 @@ public final class ShipBasedRaiderUtils
                   30,
                   3,
                   (world, pos) -> (world.getBlockState(pos).isSolid() || world.getBlockState(pos).liquid()) && !world.getBlockState(
-                    pos.above()).blocksMotion() && !world.getBlockState(pos.above(2)).blocksMotion());
+                    pos.above()).isSolid() && !world.getBlockState(pos.above(2)).isSolid());
             }
             else
             {
@@ -385,7 +385,7 @@ public final class ShipBasedRaiderUtils
             {
                 for (int z = -radius; z <= radius; z++)
                 {
-                    if (!world.getBlockState(spawnPos.offset(x, y, z)).blocksMotion() && !world.getBlockState(spawnPos.offset(x, y + 1, z)).blocksMotion())
+                    if (!world.getBlockState(spawnPos.offset(x, y, z)).isSolid() && !world.getBlockState(spawnPos.offset(x, y + 1, z)).isSolid())
                     {
                         return spawnPos.offset(x, y, z);
                     }
