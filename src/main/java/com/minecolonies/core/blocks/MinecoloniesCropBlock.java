@@ -92,7 +92,7 @@ public class MinecoloniesCropBlock extends AbstractBlockMinecolonies<Minecolonie
     {
         // PORT26: block id must be on the Properties before the CropBlock constructor runs
         // ("Block id not set" NPE otherwise); blockName is the ctor param == registered path.
-        super(BlockBehaviour.Properties.of().setId(PortIds.blockKey(blockName)).mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY));
+        super(BlockBehaviour.Properties.of().setId(PortIds.blockKey(blockName)).mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.POPPED));
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
         this.blockId = Identifier.fromNamespaceAndPath(Constants.MOD_ID, blockName);
         this.preferredFarmland = preferredFarmland;
