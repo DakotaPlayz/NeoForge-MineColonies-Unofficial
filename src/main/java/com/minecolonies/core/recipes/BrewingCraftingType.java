@@ -34,17 +34,17 @@ public class BrewingCraftingType extends CraftingType
         final ICompatibilityManager compatibilityManager = MinecoloniesAPIProxy.getInstance().getColonyManager().getCompatibilityManager();
 
         final List<ItemStack> containers = compatibilityManager.getListOfAllItems().stream()
-                .filter(world.potionBrewing()::isInput)
+                .filter(stack -> com.minecolonies.compat.BrewingRecipes.isInput(world, stack))
                 .toList();
         final List<ItemStack> ingredients = compatibilityManager.getListOfAllItems().stream()
-                .filter(world.potionBrewing()::isIngredient)
+                .filter(stack -> com.minecolonies.compat.BrewingRecipes.isIngredient(world, stack))
                 .toList();
 
         for (final ItemStack container : containers)
         {
             for (final ItemStack ingredient : ingredients)
             {
-                final ItemStack output = world.potionBrewing().mix(ingredient, container);
+                final ItemStack output = com.minecolonies.compat.BrewingRecipes.mix(world, ingredient, container);
                 if (!output.isEmpty() && output != container)
                 {
                     recipes.add(GenericRecipe.builder()
