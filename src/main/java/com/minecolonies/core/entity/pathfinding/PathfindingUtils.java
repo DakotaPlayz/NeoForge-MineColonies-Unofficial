@@ -129,7 +129,7 @@ public class PathfindingUtils
         // 1 Up when we're standing within this collision shape
         final VoxelShape collisionShape = bs.getCollisionShape(level, pos);
         final boolean isFineToStandIn = canStandInSolidBlock(bs);
-        if (bs.blocksMotion() && !isFineToStandIn && collisionShape.max(Direction.Axis.Y) > 0)
+        if (bs.isSolid() && !isFineToStandIn && collisionShape.max(Direction.Axis.Y) > 0)
         {
             final double relPosX = Math.abs(entity.getX() % 1);
             final double relPosZ = Math.abs(entity.getZ() % 1);
@@ -168,7 +168,7 @@ public class PathfindingUtils
                 bs = level.getBlockState(pos);
             }
         }
-        else if (b instanceof FenceBlock || b instanceof WallBlock || b instanceof AbstractBlockMinecoloniesDefault || (bs.blocksMotion() && !canStandInSolidBlock(bs)))
+        else if (b instanceof FenceBlock || b instanceof WallBlock || b instanceof AbstractBlockMinecoloniesDefault || (bs.isSolid() && !canStandInSolidBlock(bs)))
         {
             final VoxelShape shape = bs.getCollisionShape(level, pos);
             if (shape.isEmpty())
@@ -206,7 +206,7 @@ public class PathfindingUtils
         return state.getBlock() instanceof DoorBlock
             || state.getBlock() instanceof TrapDoorBlock
             || (state.getBlock() instanceof PanelBlock && state.getValue(PanelBlock.OPEN))
-            || !state.blocksMotion() // PORT26: BlockBehaviour#hasCollision is protected now — cached blocksMotion() flag is the closest cheap check
+            || !state.isSolid() // PORT26: BlockBehaviour#hasCollision is protected now — cached blocksMotion() flag is the closest cheap check
             || state.getBlock() instanceof CarpetBlock
             || state.getBlock() instanceof FloatingCarpetBlock
             || state.getBlock() instanceof LilyPadBlock;
@@ -260,7 +260,7 @@ public class PathfindingUtils
      */
     public static boolean isLiquid(final BlockState state)
     {
-        return state.liquid() || (!state.blocksMotion() && !state.getFluidState().isEmpty());
+        return state.liquid() || (!state.isSolid() && !state.getFluidState().isEmpty());
     }
 
     /**
