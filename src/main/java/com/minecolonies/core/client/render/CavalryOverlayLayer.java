@@ -72,8 +72,7 @@ public class CavalryOverlayLayer extends RenderLayer<HorseRenderState, HorseMode
             LivingEntityRenderer.getOverlayCoords(state, 0.0F),
             color,
             null,
-            state.outlineColor,
-            null
+            state.outlineColor
           );
     }
 }
