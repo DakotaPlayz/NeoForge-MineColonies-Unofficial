@@ -9,7 +9,6 @@ import com.ldtteam.blockui.views.View;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Class which can be used to add text fields to a pane.
@@ -212,22 +211,22 @@ public class TextField extends Pane
     {
         switch (key)
         {
-            case GLFW.GLFW_KEY_BACKSPACE:
-            case GLFW.GLFW_KEY_DELETE:
+            case org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_BACKSPACE:
+            case org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_DELETE:
                 return handleDelete(key);
 
-            case GLFW.GLFW_KEY_HOME:
-            case GLFW.GLFW_KEY_END:
+            case org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_HOME:
+            case org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_END:
                 return handleHomeEnd(key);
 
-            case GLFW.GLFW_KEY_RIGHT:
-            case GLFW.GLFW_KEY_LEFT:
+            case org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_RIGHT:
+            case org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_LEFT:
                 return handleArrowKeys(key);
 
-            case GLFW.GLFW_KEY_TAB:
+            case org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_TAB:
                 return handleTab();
 
-            case GLFW.GLFW_KEY_ESCAPE:
+            case org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_ESCAPE:
                 if (selectionEnd != cursorPosition)
                 {
                     setSelectionEnd(cursorPosition);
@@ -265,7 +264,7 @@ public class TextField extends Pane
 
     private boolean handleArrowKeys(final int key)
     {
-        final int direction = (key == GLFW.GLFW_KEY_LEFT) ? -1 : 1;
+        final int direction = (key == org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_LEFT) ? -1 : 1;
 
 
         if (mc.hasShiftDown())
@@ -299,7 +298,7 @@ public class TextField extends Pane
 
     private boolean handleHomeEnd(final int key)
     {
-        final int position = (key == GLFW.GLFW_KEY_HOME) ? 0 : text.length();
+        final int position = (key == org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_HOME) ? 0 : text.length();
 
         if (mc.hasShiftDown())
         {
@@ -314,7 +313,7 @@ public class TextField extends Pane
 
     private boolean handleDelete(final int key)
     {
-        final int direction = (key == GLFW.GLFW_KEY_BACKSPACE) ? -1 : 1;
+        final int direction = (key == org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_BACKSPACE) ? -1 : 1;
 
         if (mc.hasControlDown())
         {
@@ -491,22 +490,22 @@ public class TextField extends Pane
 
     private boolean isCopy(final int key)
     {
-        return key == GLFW.GLFW_KEY_C && mc.hasControlDown();
+        return key == org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_C && mc.hasControlDown();
     }
 
     private boolean isCut(final int key)
     {
-        return key == GLFW.GLFW_KEY_X && mc.hasControlDown();
+        return key == org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_X && mc.hasControlDown();
     }
 
     private boolean isPaste(final int key)
     {
-        return key == GLFW.GLFW_KEY_V && mc.hasControlDown();
+        return key == org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_V && mc.hasControlDown();
     }
 
     private boolean isSelectAll(final int key)
     {
-        return key == GLFW.GLFW_KEY_A && mc.hasControlDown();
+        return key == org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_A && mc.hasControlDown();
     }
 
     @Override
