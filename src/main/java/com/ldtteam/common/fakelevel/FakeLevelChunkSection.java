@@ -151,7 +151,7 @@ public class FakeLevelChunkSection extends LevelChunkSection
     }
 
     @Override
-    public void fillBiomesFromNoise(BiomeResolver p_282075_, Sampler p_283084_, int p_282310_, int p_281510_, int p_283057_)
+    public void fillBiomesFromNoise(BiomeResolver p_282075_, int p_282310_, int p_281510_, int p_283057_)
     {
         // Noop
     }
