@@ -92,4 +92,9 @@ public class ColouredVertexConsumer implements VertexConsumer
         parent.setNormal(x, y, z);
         return this;
     }
+    @Override
+    public VertexConsumer setUv3(final float u, final float v)
+    {
+        parent.setUv3(u, v); return this;
+    }
 }
