@@ -64,6 +64,12 @@ import static com.minecolonies.api.util.constant.GuardConstants.BASE_PHYSICAL_DA
 @SuppressWarnings({"PMD.ExcessiveImports", "PMD.CouplingBetweenObjects"})
 public abstract class AbstractEntityCitizen extends AbstractCivilianEntity implements MenuProvider, IItemHandlerCapProvider
 {
+    /** Default worker animation for pre-26.3 citizen call sites. */
+    public void swing(final InteractionHand hand)
+    {
+        super.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT);
+    }
+
     public static final int ENTITY_AI_TICKRATE = 5;
 
     /**
