@@ -17,10 +17,13 @@ public enum DataVersion
      * SharedConstants, so without these entries 26.1.2 would silently resolve to v1_21_1
      * (the nearest lower entry) and new blueprints would be tagged with dataVersion 3955.
      */
-    UPCOMING(4903 + 1, null, null),
+    UPCOMING(5023 + 1, null, null),
+
+    // Minecraft 26.3 release world data version; preserve the future-version guard.
+    v26_3(5023, "26.3", UPCOMING),
 
     // PORT26.2: 26.2 = world_version 4903 (read from the game jar's version.json)
-    v26_2(4903, "26.2", UPCOMING),
+    v26_2(4903, "26.2", v26_3),
 
     v26_1_2(4790, "26.1.2", v26_2),
     v26_1_1(4788, "26.1.1", v26_1_2),
