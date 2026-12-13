@@ -350,7 +350,7 @@ public final class ShipBasedRaiderUtils
         final int sqMaxDist = maxDistance * maxDistance;
         final int sqMinDist = minDistance * minDistance;
 
-        BlockPos tempPos = new BlockPos(startPos);
+        BlockPos tempPos = new BlockPos(startPos.getX(), startPos.getY(), startPos.getZ());
 
         for (int i = 0; i < accuracy; i++)
         {
