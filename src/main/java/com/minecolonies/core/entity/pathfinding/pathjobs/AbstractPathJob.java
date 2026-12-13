@@ -190,7 +190,7 @@ public abstract class AbstractPathJob implements Callable<Path>, IPathJob
 
         this.maxNodes = Math.min(MAX_NODES, range * range);
         nodesToVisit = new PriorityQueue<>(range * 2);
-        this.start = new BlockPos(start);
+        this.start = new BlockPos(start.getX(), start.getY(), start.getZ());
 
         cachedBlockLookup = new CachingBlockLookup(start, this.world);
 
@@ -220,7 +220,7 @@ public abstract class AbstractPathJob implements Callable<Path>, IPathJob
         range = Math.max(10, range);
         this.maxNodes = Math.min(MAX_NODES, range * range);
         nodesToVisit = new PriorityQueue<>(range * 2);
-        this.start = new BlockPos(start);
+        this.start = new BlockPos(start.getX(), start.getY(), start.getZ());
 
         world = chunkCache;
         cachedBlockLookup = new CachingBlockLookup(start, this.world);
@@ -269,7 +269,7 @@ public abstract class AbstractPathJob implements Callable<Path>, IPathJob
         this.maxNodes = Math.min(MAX_NODES, estimate);
 
         nodesToVisit = new PriorityQueue<>(maxNodes / 4);
-        this.start = new BlockPos(start);
+        this.start = new BlockPos(start.getX(), start.getY(), start.getZ());
 
         cachedBlockLookup = new CachingBlockLookup(start, this.world);
         actualWorld = world;
