@@ -47,7 +47,6 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.chunk.status.ChunkStep;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.carver.CarvingContext;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -210,29 +209,13 @@ public final class BlockUtils
                     }
                 }
 
-                // PORT26: 1.21.1 built the protected SurfaceRules.Context directly (via access
-                // transformer) and evaluated generatorSettings.surfaceRule().apply(ctx).tryApply(...)
-                // with stone depths computed from the actual column. AT declarations are OPT-IN in
-                // the stock NeoGradle MDK build.gradle (the accessTransformers line ships commented
-                // out), so instead of requiring the user to enable ATs this port uses the public
-                // vanilla path: CarvingContext + topMaterial — the same API vanilla itself wires up
-                // in NoiseBasedChunkGenerator#createCarvers.
-                // Trade-off: topMaterial evaluates the rules with stoneDepthAbove/Below fixed at 1
-                // ("as if the position were exposed"), so the old down-scan that computed
-                // stoneDepthBelow is gone. For this helper's only use case (searching a support
-                // block below falling-block placements, with a DIRT fallback) the resulting
-                // surface-vs-foundation material difference is irrelevant.
-                final CarvingContext carvingContext = new CarvingContext(
-                    chunkGenerator,
-                    serverLevel.registryAccess(),
-                    chunk.getHeightAccessorForGeneration(),
-                    chunk.getOrCreateNoiseChunk(c -> createNoiseBiome(serverLevel, chunkGenerator, c)),
-                    serverLevel.getChunkSource().randomState(),
-                    generatorSettings.surfaceRule());
-
-                return carvingContext
-                    .topMaterial(serverLevel.getBiomeManager()::getBiome, chunk, location, underFluid)
-                    .orElse(null);
+                final var randomState = serverLevel.getChunkSource().randomState();
+                return randomState.surfaceSystem().topMaterial(
+                    generatorSettings.materialRule().value(), randomState,
+                    net.minecraft.world.level.levelgen.WorldGenerationContext.of(serverLevel),
+                    serverLevel.getBiomeManager()::getBiome, chunk,
+                    randomState.samplersWithContext(net.minecraft.world.level.levelgen.densityfunction.SamplerContext.EMPTY_UNCACHED),
+                    location, underFluid).orElse(null);
             }
             else if (generator instanceof FlatLevelSource chunkGenerator)
             {
@@ -247,40 +230,6 @@ public final class BlockUtils
         }
 
         return null;
-    }
-
-    /**
-     * PORT26: {@code NoiseBasedChunkGenerator#createNoiseChunk} is private in 26.1.2 (was public in
-     * 1.21.1), so its single-line body (plus the private {@code createFluidPicker} helper) is
-     * recreated here 1:1. The debug flag check was dropped along the way
-     * ({@code SharedConstants.DEBUG_DISABLE_FLUID_GENERATION} no longer exists).
-     */
-    private static NoiseChunk createNoiseBiome(
-        final ServerLevel serverLevel,
-        final NoiseBasedChunkGenerator chunkGenerator,
-        final ChunkAccess chunk)
-    {
-        final WorldGenRegion worldGenRegion = new OurWorldGenRegion(serverLevel, ChunkPyramid.GENERATION_PYRAMID.getStepTo(ChunkStatus.SURFACE), chunk);
-        final NoiseGeneratorSettings settings = chunkGenerator.generatorSettings().value();
-
-        return NoiseChunk.forChunk(chunk,
-            serverLevel.getChunkSource().randomState(),
-            Beardifier.forStructuresInChunk(serverLevel.structureManager().forWorldGenRegion(worldGenRegion), chunk.getPos()),
-            settings,
-            createFluidPicker(settings),
-            Blender.of(worldGenRegion));
-    }
-
-    /**
-     * PORT26: recreation of vanilla {@code NoiseBasedChunkGenerator#createFluidPicker} (private in 26.1.2).
-     */
-    private static Aquifer.FluidPicker createFluidPicker(final NoiseGeneratorSettings settings)
-    {
-        final Aquifer.FluidStatus lavaStatus = new Aquifer.FluidStatus(-54, Blocks.LAVA.defaultBlockState());
-        final int seaLevel = settings.seaLevel();
-        final Aquifer.FluidStatus seaStatus = new Aquifer.FluidStatus(seaLevel, settings.defaultFluid());
-        final Aquifer.FluidStatus emptyStatus = new Aquifer.FluidStatus(DimensionType.MIN_Y * 2, Blocks.AIR.defaultBlockState());
-        return (x, y, z) -> y < Math.min(-54, seaLevel) ? lavaStatus : seaStatus;
     }
 
     /**
