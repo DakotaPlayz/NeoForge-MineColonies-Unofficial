@@ -122,7 +122,7 @@ public class WindowBrewingstandCrafting extends AbstractContainerScreen<Containe
                 input.add(new ItemStorage(potion, 3, false));
                 input.add(new ItemStorage(ingredient));
 
-                final ItemStack primaryOutput = Minecraft.getInstance().level.potionBrewing().mix(ingredient, potion);
+                final ItemStack primaryOutput = com.minecolonies.compat.BrewingRecipes.mix(Minecraft.getInstance().level, ingredient, potion);
 
                 if (!ItemStackUtils.isEmpty(primaryOutput) && primaryOutput != potion)
                 {
