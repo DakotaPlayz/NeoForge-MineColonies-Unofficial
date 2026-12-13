@@ -204,8 +204,7 @@ public class TileEntityScarecrowRenderer implements BlockEntityRenderer<Abstract
           -1,
           state.pumpkinHead ? SCARECROW_A : SCARECROW_B,
           this.sprites,
-          0,
-          state.breakProgress);
+          0);
 
         if (state.hasLantern)
         {
