@@ -13,7 +13,7 @@ import org.apache.logging.log4j.Logger;
 /**
  * MineColonies — port entry point.
  *
- * <p>Port target: Minecraft 26.1.2 / NeoForge 26.1.2.x / Java 25.
+ * <p>Port target: Minecraft 26.3 / NeoForge 26.3.0.119 / Java 25.
  * Source baseline: MineColonies 1.1.1403-1.21.1 (MC 1.21.1 / NeoForge 21.1.80 / Java 21),
  * synced from 1.1.1399 by the 0.7.0 upstream sync.
  *
@@ -30,7 +30,7 @@ public final class MineColonies {
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
     public MineColonies(final IEventBus modEventBus, final ModContainer modContainer) {
-        LOGGER.info("MineColonies 26.1.2 port — starting (base 1.1.1403-1.21.1)");
+        LOGGER.info("MineColonies 26.3 port — starting");
         LOGGER.info("Merged single-mod layout: structurize + blockui + domum-ornamentum + multipiston + towntalk");
 
         // PHASE 1: blockui (merged)
