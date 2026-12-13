@@ -214,7 +214,7 @@ public class ZeroWasteRecipe extends ShapelessRecipe
 
             final Advancement.Builder advancementBuilder = consumer.advancement();
             advancementBuilder
-                    .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(id))
+                    .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(consumer.lookup(net.minecraft.core.registries.Registries.RECIPE).getOrThrow(id)))
                     .rewards(AdvancementRewards.Builder.recipe(id))
                     .requirements(AdvancementRequirements.Strategy.OR);
             this.criteria.forEach(advancementBuilder::addCriterion);
