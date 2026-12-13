@@ -857,6 +857,48 @@ final class PortAssetConverter
         return changed;
     }
 
+    /**
+     * Repair the cached enchantment before the server registry reads it.
+     * Idempotent and limited to our own extracted pack; no download required.
+     */
+    static synchronized void repairCachedRaiderEnchantment(final Path storeDir) throws IOException
+    {
+        final Path file = storeDir.resolve("data/minecolonies/enchantment/raider_damage_enchant.json");
+        if (!Files.isRegularFile(file))
+        {
+            MineColonies.LOGGER.warn("port-assets: missing cached raider enchantment at {}", file);
+            return;
+        }
+        final JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+        boolean changed = migrate263RegistryData(parsed, "enchantment/raider_damage_enchant.json");
+        changed |= convertEntityPredicates(parsed);
+        if (changed)
+        {
+            final Path temp = Files.createTempFile(file.getParent(), "raider-enchant-", ".tmp");
+            try
+            {
+                Files.writeString(temp, GSON.toJson(parsed), StandardCharsets.UTF_8);
+                try
+                {
+                    Files.move(temp, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+                }
+                catch (final java.nio.file.AtomicMoveNotSupportedException e)
+                {
+                    Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+            finally
+            {
+                Files.deleteIfExists(temp);
+            }
+            MineColonies.LOGGER.info("port-assets: repaired cached raider damage enchantment for 26.3");
+        }
+        else
+        {
+            MineColonies.LOGGER.info("port-assets: cached raider enchantment checked; no legacy predicate found");
+        }
+    }
+
     /** Migrate registry JSON, not schematic NBT or arbitrary model fields. */
     private static boolean migrate263RegistryData(final JsonElement element, final String rel)
     {
