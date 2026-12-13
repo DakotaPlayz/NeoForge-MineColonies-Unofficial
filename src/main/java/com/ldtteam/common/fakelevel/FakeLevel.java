@@ -25,7 +25,6 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.crafting.RecipeAccess;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.CardinalLighting;
@@ -37,7 +36,6 @@ import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.entity.TickingBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.border.WorldBorder;
@@ -500,12 +498,6 @@ public class FakeLevel<SOURCE extends IFakeLevelBlockGetter> extends Level
         return realLevel().tickRateManager();
     }
 
-    @Override
-    public PotionBrewing potionBrewing()
-    {
-        return realLevel().potionBrewing();
-    }
-
     // PORT26: new abstract Level methods in 26.1.2 — redirected to real level
 
     @Override
@@ -518,12 +510,6 @@ public class FakeLevel<SOURCE extends IFakeLevelBlockGetter> extends Level
     public EnvironmentAttributeSystem environmentAttributes()
     {
         return realLevel() != null ? realLevel().environmentAttributes() : null;
-    }
-
-    @Override
-    public FuelValues fuelValues()
-    {
-        return realLevel() != null ? realLevel().fuelValues() : null;
     }
 
     @Override
