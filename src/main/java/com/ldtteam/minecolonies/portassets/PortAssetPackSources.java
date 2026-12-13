@@ -124,7 +124,7 @@ public class PortAssetPackSources
     {
         final String owner = AssetProvisioner.downloadOwner(namespace);
         final Path storeDir = PortAssetPaths.namespaceDir(owner);
-        if (!Files.isDirectory(storeDir) || !Files.isRegularFile(PortAssetPaths.markerFile(owner)))
+        if (!Files.isDirectory(storeDir) || !AssetProvisioner.isProvisioned(namespace))
         {
             return null; // not provisioned (yet) — silently absent until the next reload
         }
@@ -147,11 +147,20 @@ public class PortAssetPackSources
                 Component.literal(packTitle(namespace)),
                 PackSource.BUILT_IN,
                 Optional.empty());
-            return Pack.readMetaAndCreate(
+            final Pack pack = Pack.readMetaAndCreate(
                 location,
                 resources,
                 packType,
                 new PackSelectionConfig(true, Pack.Position.BOTTOM, true));
+            if (pack == null)
+            {
+                MineColonies.LOGGER.warn("port-assets: pack metadata rejected for {} ({}) at {}", owner, packType, storeDir);
+            }
+            else
+            {
+                MineColonies.LOGGER.info("port-assets: registered {} ({}) from {}", owner, packType, storeDir);
+            }
+            return pack;
         }
         catch (final Throwable t)
         {
