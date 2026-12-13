@@ -307,7 +307,7 @@ public abstract class WorldRenderMacros
                 {
                     stack.pushPose();
                     stack.translate(t.pos().x, t.pos().y, t.pos().z);
-                    stack.mulPose(orientation);
+                    stack.rotate(orientation);
                     stack.scale(t.scale(), -t.scale(), t.scale());
                     final net.minecraft.util.FormattedCharSequence seq = net.minecraft.network.chat.Component.literal(t.text()).getVisualOrderText();
                     collector.submitText(stack, -font.width(seq) / 2.0f, 0.0f, seq, false, net.minecraft.client.gui.Font.DisplayMode.SEE_THROUGH, 0xF000F0, t.argb(), 0x60000000, 0);
