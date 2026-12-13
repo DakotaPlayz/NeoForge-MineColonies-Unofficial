@@ -228,7 +228,7 @@ public class TileEntityColonyFlagRenderer implements BlockEntityRenderer<TileEnt
         // the banner — i.e. floating in the top-middle of the flag, INSIDE it.
         transform.pushPose();
         transform.translate(state.placeholderPivotX, state.placeholderPivotY, state.placeholderPivotZ);
-        transform.mulPose(Axis.YP.rotationDegrees(state.placeholderYaw));
+        transform.rotate(Axis.YP.rotationDegrees(state.placeholderYaw));
         transform.translate(state.placeholderOffsetX, state.placeholderOffsetY, state.placeholderOffsetZ);
         transform.translate(0.0D, 0.5D, 0.0D);
         transform.scale(0.375F, 0.375F, 0.375F); // 0.75 (1.21.1 scale) × 0.5 (FIXED display scale)
