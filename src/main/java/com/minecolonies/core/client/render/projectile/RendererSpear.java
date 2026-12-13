@@ -52,7 +52,7 @@ public class RendererSpear extends EntityRenderer<ThrownTrident, ThrownTridentRe
         stack.rotate(Axis.YP.rotationDegrees(state.yRot - 90.0F));
         stack.rotate(Axis.ZP.rotationDegrees(state.xRot + 90.0F));
         submitNodeCollector.order(0)
-          .submitModel(this.model, Unit.INSTANCE, stack, this.texture, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+          .submitModel(this.model, Unit.INSTANCE, stack, this.texture, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         if (state.isFoil)
         {
             // PORT26: foil pass — ItemRenderer.getFoilBufferDirect is gone, use the vanilla feature renderer helper.
@@ -61,11 +61,10 @@ public class RendererSpear extends EntityRenderer<ThrownTrident, ThrownTridentRe
                 this.model,
                 Unit.INSTANCE,
                 stack,
-                net.minecraft.client.renderer.rendertype.RenderTypes.entityGlint(),
+                net.minecraft.client.renderer.rendertype.RenderTypes.entitySolidGlint(),
                 state.lightCoords,
                 OverlayTexture.NO_OVERLAY,
-                state.outlineColor,
-                null);
+                state.outlineColor);
         }
         stack.popPose();
         super.submit(state, stack, submitNodeCollector, camera);
