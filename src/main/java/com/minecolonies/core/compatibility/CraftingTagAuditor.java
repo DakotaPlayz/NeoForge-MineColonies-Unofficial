@@ -503,7 +503,7 @@ public class CraftingTagAuditor
                                        @NotNull final MinecraftServer server) throws IOException
     {
         writeItemHeaders(writer);
-        writer.write(",vanilla,mcol");
+        writer.write(",vanilla_layers_provider,mcol");
         writer.newLine();
 
         final Map<Item, RecipeHolder<CompostRecipe>> compostRecipes = IColonyManager.getInstance().getCompatibilityManager().getCopyOfCompostRecipes();
@@ -513,10 +513,12 @@ public class CraftingTagAuditor
             writeItemData(writer, item);
             writer.write(",");
 
-            final float vanilla = ComposterBlock.getValue(item);
-            if (vanilla > 0.0f)
+            final var vanilla = item.get(net.minecraft.core.component.DataComponents.COMPOSTABLE);
+            if (vanilla != null)
             {
-                writer.write(String.valueOf(vanilla));
+                // 26.3 composting is context-dependent; report the provider rather
+                // than inventing a fixed probability for arbitrary datapacks.
+                writer.write("\"" + vanilla.layers().toString().replace("\"", "\"\"") + "\"");
             }
 
             writer.write(",");
