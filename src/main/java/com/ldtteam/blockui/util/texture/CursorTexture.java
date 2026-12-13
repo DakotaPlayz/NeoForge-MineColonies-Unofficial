@@ -14,9 +14,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.GsonHelper;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
-import org.lwjgl.glfw.GLFWImage;
-import org.lwjgl.system.MemoryStack;
+import org.lwjgl.sdl.SDLMouse;
+import org.lwjgl.sdl.SDLSurface;
+import org.lwjgl.sdl.SDLPixels;
 import org.lwjgl.system.MemoryUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -100,7 +100,7 @@ public class CursorTexture extends AbstractTexture
                 CursorUtils.resetCursor();
             }
 
-            GLFW.glfwDestroyCursor(glfwCursorAddress);
+            SDLMouse.SDL_DestroyCursor(glfwCursorAddress);
             glfwCursorAddress = 0;
         }
     }
@@ -113,32 +113,34 @@ public class CursorTexture extends AbstractTexture
         if (glfwCursorAddress == 0 && nativeImage != null)
         {
             RenderSystem.assertOnRenderThread();
-            try (var stack = MemoryStack.stackPush())
+            final int[] pixels = nativeImage.getPixelsABGR();
+            final ByteBuffer buffer = MemoryUtil.memAlloc(pixels.length * 4);
+            try
             {
-                final GLFWImage image = GLFWImage.malloc(stack);
-                image.width(nativeImage.getWidth());
-                image.height(nativeImage.getHeight());
-                // PORT26: NativeImage#pixels is private in 26.1.2 — copy the pixel data
-                // through the public accessors instead. getPixelsABGR() returns the raw
-                // ABGR ints which, written in native byte order, produce the RGBA byte
-                // sequence GLFW expects. glfwCreateCursor copies the buffer, so it can be
-                // freed right after the call.
-                final int[] pixels = nativeImage.getPixelsABGR();
-                final ByteBuffer buffer = MemoryUtil.memAlloc(pixels.length * 4);
-                try
+                for (final int pixel : pixels)
                 {
-                    for (final int pixel : pixels)
+                    buffer.put((byte) pixel).put((byte) (pixel >>> 8))
+                        .put((byte) (pixel >>> 16)).put((byte) (pixel >>> 24));
+                }
+                buffer.flip();
+                final var surface = SDLSurface.SDL_CreateSurfaceFrom(nativeImage.getWidth(),
+                    nativeImage.getHeight(), SDLPixels.SDL_PIXELFORMAT_RGBA32, buffer,
+                    nativeImage.getWidth() * 4);
+                if (surface != null)
+                {
+                    try
                     {
-                        buffer.putInt(pixel);
+                        glfwCursorAddress = SDLMouse.SDL_CreateColorCursor(surface, hotspotX, hotspotY);
                     }
-                    buffer.flip();
-                    MemoryUtil.memPutAddress(image.address() + GLFWImage.PIXELS, MemoryUtil.memAddress(buffer));
-                    glfwCursorAddress = GLFW.glfwCreateCursor(image, hotspotX, hotspotY);
+                    finally
+                    {
+                        SDLSurface.SDL_DestroySurface(surface);
+                    }
                 }
-                finally
-                {
-                    MemoryUtil.memFree(buffer);
-                }
+            }
+            finally
+            {
+                MemoryUtil.memFree(buffer);
             }
 
             if (glfwCursorAddress == 0)
