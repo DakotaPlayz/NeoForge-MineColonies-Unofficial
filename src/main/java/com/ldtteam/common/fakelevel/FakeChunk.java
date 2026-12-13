@@ -313,7 +313,7 @@ public class FakeChunk extends LevelChunk
 
     // PORT26: replaceWithPacketData 2nd param changed CompoundTag -> Map<Heightmap.Types, long[]> in 26.1.2
     @Override
-    public void replaceWithPacketData(FriendlyByteBuf p_187972_, Map<Types, long[]> p_187973_, Consumer<BlockEntityTagOutput> p_187974_)
+    public void replaceWithPacketData(int chunkX, int chunkZ, net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData data)
     {
         // Noop
     }
@@ -359,7 +359,7 @@ public class FakeChunk extends LevelChunk
     }
 
     @Override
-    public void fillBiomesFromNoise(BiomeResolver p_187638_, Sampler p_187639_)
+    public void fillBiomesFromNoise(BiomeResolver p_187638_)
     {
         // Noop
     }
