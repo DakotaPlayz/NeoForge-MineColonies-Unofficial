@@ -120,7 +120,7 @@ public class CursorUtils
         if (STANDARD_CURSORS[ord] == 0)
         {
             RenderSystem.assertOnRenderThread();
-            STANDARD_CURSORS[ord] = GLFW.glfwCreateStandardCursor(shape.glfwValue);
+            STANDARD_CURSORS[ord] = org.lwjgl.sdl.SDLMouse.SDL_CreateSystemCursor(shape.glfwValue);
             if (STANDARD_CURSORS[ord] == 0)
             {
                 LOGGER.error("Cannot create standard cursor for shape: " + shape);
@@ -149,7 +149,7 @@ public class CursorUtils
         RenderSystem.assertOnRenderThread();
         if (cursorAddress != lastCursorAddress)
         {
-            GLFW.glfwSetCursor(Minecraft.getInstance().getWindow().handle(), cursorAddress);
+            org.lwjgl.sdl.SDLMouse.SDL_SetCursor(cursorAddress == 0 ? org.lwjgl.sdl.SDLMouse.SDL_GetDefaultCursor() : cursorAddress);
             lastCursorAddress = cursorAddress;
         }
     }
@@ -169,18 +169,18 @@ public class CursorUtils
     public enum StandardCursor
     {
         DEFAULT(Integer.MIN_VALUE),
-        ARROW(GLFW.GLFW_ARROW_CURSOR),
-        TEXT_CURSOR(GLFW.GLFW_IBEAM_CURSOR),
-        CROSSHAIR(GLFW.GLFW_CROSSHAIR_CURSOR),
-        HAND(GLFW.GLFW_POINTING_HAND_CURSOR),
-        HORIZONTAL_RESIZE(GLFW.GLFW_RESIZE_EW_CURSOR),
-        VERTICAL_RESIZE(GLFW.GLFW_RESIZE_NS_CURSOR),
-        RESIZE(GLFW.GLFW_RESIZE_ALL_CURSOR),
+        ARROW(org.lwjgl.sdl.SDLMouse.SDL_SYSTEM_CURSOR_DEFAULT),
+        TEXT_CURSOR(org.lwjgl.sdl.SDLMouse.SDL_SYSTEM_CURSOR_TEXT),
+        CROSSHAIR(org.lwjgl.sdl.SDLMouse.SDL_SYSTEM_CURSOR_CROSSHAIR),
+        HAND(org.lwjgl.sdl.SDLMouse.SDL_SYSTEM_CURSOR_POINTER),
+        HORIZONTAL_RESIZE(org.lwjgl.sdl.SDLMouse.SDL_SYSTEM_CURSOR_EW_RESIZE),
+        VERTICAL_RESIZE(org.lwjgl.sdl.SDLMouse.SDL_SYSTEM_CURSOR_NS_RESIZE),
+        RESIZE(org.lwjgl.sdl.SDLMouse.SDL_SYSTEM_CURSOR_MOVE),
 
         /** unsafe */
-        RESIZE2(GLFW.GLFW_RESIZE_NWSE_CURSOR),
+        RESIZE2(org.lwjgl.sdl.SDLMouse.SDL_SYSTEM_CURSOR_NWSE_RESIZE),
         /** unsafe */
-        RESIZE3(GLFW.GLFW_RESIZE_NESW_CURSOR);
+        RESIZE3(org.lwjgl.sdl.SDLMouse.SDL_SYSTEM_CURSOR_NESW_RESIZE);
 
         private final int glfwValue;
 
