@@ -86,11 +86,11 @@ public class Configurations<CLIENT extends AbstractConfiguration,
         client = cli.getRight();
         clientConfig = cli.getLeft();
 
-        final Pair<SERVER, ModConfig> ser = createConfig(serverFactory, Type.SERVER, modContainer, configNamespace, configs);
+        final Pair<SERVER, ModConfig> ser = createConfig(serverFactory, Type.SYNCED, modContainer, configNamespace, configs);
         server = ser.getRight();
         serverConfig = ser.getLeft();
 
-        final Pair<COMMON, ModConfig> com = createConfig(commonFactory, Type.COMMON, modContainer, configNamespace, configs);
+        final Pair<COMMON, ModConfig> com = createConfig(commonFactory, Type.LOCAL, modContainer, configNamespace, configs);
         common = com.getRight();
         commonConfig = com.getLeft();
 
@@ -123,7 +123,7 @@ public class Configurations<CLIENT extends AbstractConfiguration,
         // registering through the tracker directly keeps the return value.
         // PORT26-merge: explicit file name (namespace + type extension, the same layout
         // the tracker's default uses) so merged bootstraps don't collide on one container.
-        final String fileName = configNamespace + "-" + type.extension() + ".toml";
+        final String fileName = configNamespace + "-" + (type == Type.SYNCED ? "server" : type == Type.LOCAL ? "common" : type.extension()) + ".toml";
         final ModConfig modConfig = ConfigTracker.INSTANCE.registerConfig(type, builtConfig.getRight(), modContainer, fileName);
         final T config = builtConfig.getLeft();
 
