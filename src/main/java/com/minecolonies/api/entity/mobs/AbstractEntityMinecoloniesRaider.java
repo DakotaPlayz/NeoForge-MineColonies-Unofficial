@@ -257,7 +257,7 @@ public abstract class AbstractEntityMinecoloniesRaider extends AbstractEntityMin
             return;
         }
 
-        updateSwingTime();
+        // Swing progression is managed by the 26.3 LivingEntity tick.
 
         if (invulTime > 0)
         {
